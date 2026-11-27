@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://d1hq8r3uxnqym"]
+
+[ext_resource type="Script" uid="uid://v8xr6cnm8xqq" path="res://scripts/main/inicio.gd" id="1_1wy6o"]
+
+[node name="Inicio" type="Node2D" unique_id=410254446]
+script = ExtResource("1_1wy6o")

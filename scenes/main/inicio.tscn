@@ -2,15 +2,11 @@
 
 [ext_resource type="Script" uid="uid://v8xr6cnm8xqq" path="res://scripts/main/inicio.gd" id="1_1wy6o"]
 [ext_resource type="PackedScene" uid="uid://bveqkqsuhy17x" path="res://scenes/elementos/piso.tscn" id="2_vltrp"]
-[ext_resource type="PackedScene" uid="uid://12dnulv0u7f6" path="res://scenes/elementos/boquilla.tscn" id="3_rnnpv"]
 [ext_resource type="PackedScene" uid="uid://bel2i5p12xvmw" path="res://scenes/elementos/pocion.tscn" id="4_rnnpv"]
 
 [node name="Inicio" type="Node2D" unique_id=410254446]
 script = ExtResource("1_1wy6o")
 
 [node name="Piso" parent="." unique_id=1844290528 instance=ExtResource("2_vltrp")]
-
-[node name="Boquilla" parent="." unique_id=1047358101 instance=ExtResource("3_rnnpv")]
-visible = false
 
 [node name="Pocion" parent="." unique_id=1871255827 instance=ExtResource("4_rnnpv")]

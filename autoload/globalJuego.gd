@@ -2,13 +2,13 @@ extends Node
 
 
 # Ubicacion de los dispenser
-var pos_dispenser = [Vector2(150,40),Vector2(250,40),Vector2(350,40),Vector2(450,40)]
+var pos_dispenser = [Vector2(210,200),Vector2(385,200),Vector2(575,200),Vector2(770,200)]
 
 
 # Movimiento de la Pocion ---------------------------
 # Posicion inicial de la Pocion
-var pocion_inicial = Vector2(-50,600)
+var pocion_inicial = Vector2(170,830)
 
 # Posicion final de la Pocion
-var pocion_final = Vector2(1000,600)
+var pocion_final = Vector2(1700,600)
 var pocion_duracion_trayectoria = 20

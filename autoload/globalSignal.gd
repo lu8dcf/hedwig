@@ -20,3 +20,8 @@ signal iniciar_pocion()  # inicia un frasco de pocion
 
 @warning_ignore("unused_signal")
 signal recetaCompleta
+
+
+# PUNTEROS
+@warning_ignore("unused_signal")
+signal agarraTopping(tipo:int,en_mano:bool) # el tipo es del 0 al 3 si es true lo tiene en la mano, si es falso es que lo dejó

@@ -18,4 +18,5 @@ func _on_body_entered(body: Node) -> void:
 	if body.collision_layer & 1:
 		queue_free()
 	if body.collision_layer & 4: # Layer 3
+		return
 		freeze = true

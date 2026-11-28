@@ -29,4 +29,5 @@ func mover():
 func _on_llenado_body_entered(body: Node2D) -> void:
 	if body.collision_layer & 2:
 		llenado +=1
+		body.queue_free()
 		print (llenado)

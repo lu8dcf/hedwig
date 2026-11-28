@@ -8,7 +8,7 @@ atlas = ExtResource("2_wmfig")
 region = Rect2(27, 476, 217, 235)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rxjli"]
-size = Vector2(185, 5)
+size = Vector2(191.5, 12.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sugfe"]
 size = Vector2(7.5, 152.5)
@@ -23,15 +23,14 @@ size = Vector2(8, 151)
 radius = 39.217342
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_glak1"]
-size = Vector2(177, 168)
+size = Vector2(176, 35.25)
 
 [node name="Pocion" type="RigidBody2D" unique_id=120816237]
-position = Vector2(376, 280)
+position = Vector2(376, 264)
 collision_layer = 8
 collision_mask = 3
 mass = 10.0
 script = ExtResource("1_wmfig")
-duracion = null
 metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1392803742]
@@ -40,8 +39,9 @@ texture = SubResource("AtlasTexture_rnnpv")
 metadata/_edit_group_ = true
 
 [node name="base" type="CollisionShape2D" parent="." unique_id=317677169]
-position = Vector2(3, -6)
+position = Vector2(-0.25, -9.75)
 shape = SubResource("RectangleShape2D_rxjli")
+debug_color = Color(0.88189775, 0.24608853, 0.5844512, 0.41960785)
 metadata/_edit_group_ = true
 
 [node name="lado_izq" type="CollisionShape2D" parent="." unique_id=1473849968]
@@ -71,8 +71,7 @@ collision_mask = 2
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="llenado" unique_id=1816380237]
-position = Vector2(4.5, -93)
+position = Vector2(3, -38)
 shape = SubResource("RectangleShape2D_glak1")
-metadata/_edit_group_ = true
 
 [connection signal="body_entered" from="llenado" to="." method="_on_llenado_body_entered"]

@@ -12,3 +12,8 @@ func _physics_process(delta):
 	# Eliminar si cae muy abajo
 	if global_position.y > 2000:
 		queue_free()
+
+
+func _on_body_entered(body: Node) -> void:
+	if body.collision_layer & 1:
+		queue_free()

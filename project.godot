@@ -34,6 +34,13 @@ folder_colors={
 "res://scripts/": "yellow"
 }
 
+[layer_names]
+
+2d_physics/layer_1="piso"
+2d_physics/layer_2="liquido"
+2d_physics/layer_3="llenado"
+2d_physics/layer_4="pocion"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

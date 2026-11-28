@@ -7,6 +7,8 @@
 radius = 2.0
 
 [node name="Liquido" type="RigidBody2D" unique_id=986225583]
+collision_layer = 2
+collision_mask = 5
 mass = 0.01
 script = ExtResource("1_vupyy")
 
@@ -17,3 +19,5 @@ texture = ExtResource("2_vupyy")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1845636291]
 shape = SubResource("CircleShape2D_sugfe")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

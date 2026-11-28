@@ -14,6 +14,10 @@ var llenado = Vector4i(0, 0, 0, 0)
 @export var altura_por_unidad: float = 0.2
 # Altura máxima real que puede llenar el frasco (ej. 100 px)
 @export var altura_maxima_frasco: float = 50
+var altura_rojo = 0.0
+var altura_amarillo = 0.0
+var altura_azul = 0.0
+var altura_violeta = 0.0
 
 func _ready():
 	freeze = true
@@ -51,46 +55,47 @@ func _on_llenado_body_entered(body: Node2D) -> void:
 			3: llenado.w += 1
 		
 		body.queue_free()
-		print(llenado)
+		#rint(llenado)
 		_actualizar_visuales()
 
 func _actualizar_visuales():
 	# 1. Actualizar el Rojo (Base)
 	var cantidad_rojo = llenado.x
-	var altura_rojo = cantidad_rojo * altura_por_unidad
+	altura_rojo = cantidad_rojo * altura_por_unidad
 	sprite_rojo.scale.y = altura_rojo / sprite_rojo.texture.get_height()
 	sprite_rojo.visible = cantidad_rojo > 0
 	
 	# 2. Actualizar el Amarillo (Encima del rojo)
 	var cantidad_amarillo = llenado.y
-	var altura_amarillo = cantidad_amarillo * altura_por_unidad
+	altura_amarillo = cantidad_amarillo * altura_por_unidad
 	if cantidad_amarillo > 0:
 		sprite_amarillo.visible = true
 		sprite_amarillo.scale.y = altura_amarillo / sprite_amarillo.texture.get_height()
 		# Posicionar el amarillo justo arriba del rojo
-		sprite_amarillo.position.y = -altura_rojo
+		sprite_amarillo.position.y = -(altura_rojo*2)
+		
 	else:
 		sprite_amarillo.visible = false
 
 	# 3. Actualizar el Azul (Encima del amarillo)
 	var cantidad_azul = llenado.z
-	var altura_azul = cantidad_azul * altura_por_unidad
+	altura_azul = cantidad_azul * altura_por_unidad
 	if cantidad_azul > 0:
 		sprite_azul.visible = true
 		sprite_azul.scale.y = altura_azul / sprite_azul.texture.get_height()
 		# Posicionar el azul justo arriba del amarillo
-		sprite_azul.position.y = -(altura_rojo + altura_amarillo)
+		sprite_azul.position.y = -(altura_rojo *2 + altura_amarillo)
 	else:
 		sprite_azul.visible = false
 
 	# 4. Actualizar el Violeta (Tope)
 	var cantidad_violeta = llenado.w
-	var altura_violeta = cantidad_violeta * altura_por_unidad
+	altura_violeta = cantidad_violeta * altura_por_unidad
 	if cantidad_violeta > 0:
 		sprite_violeta.visible = true
 		sprite_violeta.scale.y = altura_violeta / sprite_violeta.texture.get_height()
 		# Posicionar el violeta justo arriba del azul
-		sprite_violeta.position.y = -(altura_rojo + altura_amarillo + altura_azul)
+		sprite_violeta.position.y = -(altura_rojo * 2 + altura_amarillo + altura_azul)
 	else:
 		sprite_violeta.visible = false
 

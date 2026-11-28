@@ -1,7 +1,18 @@
 extends RigidBody2D
 @export var tipo: int = 0 # tipo de boquilla
+@onready var sprite = $Sprite2D
 
 func _ready():
+	match tipo:
+		0:
+			sprite.texture=load("res://assets/botellas/liquido0.png")
+		1:
+			sprite.texture=load("res://assets/botellas/liquido1.png")
+		2:
+			sprite.texture=load("res://assets/botellas/liquido2.png")	
+		3:
+			sprite.texture=load("res://assets/botellas/liquido3.png")	
+		
 	gravity_scale = 1.0
 	linear_damp = 0.5
 	physics_material_override = PhysicsMaterial.new()

@@ -1,4 +1,5 @@
 extends RigidBody2D
+@export var tipo: int = 0 # tipo de boquilla
 
 func _ready():
 	gravity_scale = 1.0

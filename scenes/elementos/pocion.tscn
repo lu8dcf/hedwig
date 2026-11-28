@@ -34,7 +34,7 @@ script = ExtResource("1_wmfig")
 metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1392803742]
-position = Vector2(2, -131)
+position = Vector2(0, -136)
 texture = SubResource("AtlasTexture_rnnpv")
 metadata/_edit_group_ = true
 

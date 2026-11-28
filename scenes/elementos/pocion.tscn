@@ -5,7 +5,7 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rnnpv"]
 atlas = ExtResource("2_wmfig")
-region = Rect2(27, 476, 217, 235)
+region = Rect2(692, 36, 191, 236)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rxjli"]
 size = Vector2(191.5, 12.5)

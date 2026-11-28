@@ -20,3 +20,6 @@ signal iniciar_pocion()  # inicia un frasco de pocion
 
 @warning_ignore("unused_signal")
 signal recetaCompleta
+
+@warning_ignore("unused_signal")
+signal recetaCreada(receta: Dictionary) #que contiene la receta

@@ -19,7 +19,7 @@ func _on_timer_timeout():
 
 		# Pequeña dispersión
 		m.global_position.x += randf_range(-5, 5)
-
+		m.tipo=tipo
 		add_child(m)
 
 

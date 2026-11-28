@@ -31,6 +31,7 @@ collision_layer = 8
 collision_mask = 3
 mass = 10.0
 script = ExtResource("1_wmfig")
+duracion = null
 metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1392803742]

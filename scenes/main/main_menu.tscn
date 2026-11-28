@@ -84,9 +84,9 @@ label_settings = SubResource("LabelSettings_dklp6")
 [node name="BotonSalir" type="TextureButton" parent="TextureRect" unique_id=1274054566]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 1306.0
+offset_left = 1386.0
 offset_top = 570.0
-offset_right = 1630.0
+offset_right = 1710.0
 offset_bottom = 1016.0
 toggle_mode = true
 texture_normal = SubResource("AtlasTexture_uek14")
@@ -97,9 +97,9 @@ script = ExtResource("5_nm0l4")
 [node name="BotnVolumen" type="TextureButton" parent="TextureRect" unique_id=1386254872]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 748.0
+offset_left = 806.0
 offset_top = 538.0
-offset_right = 1175.0
+offset_right = 1233.0
 offset_bottom = 1017.0
 toggle_mode = true
 texture_normal = SubResource("AtlasTexture_fodb4")

@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cirmyn2j4cdvw" path="res://assets/entorno/hud_estaticos.png" id="3_mgtrf"]
 [ext_resource type="Texture2D" uid="uid://cekq5xn1tp0y1" path="res://assets/entorno/cinta completa.png" id="4_v7mo4"]
 [ext_resource type="Texture2D" uid="uid://eoeo16s7u8y5" path="res://assets/entorno/salida.png" id="5_mgtrf"]
+[ext_resource type="Texture2D" uid="uid://b4ao6fq7x157g" path="res://assets/entorno/lados.png" id="6_v7mo4"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_n56i7"]
 load_path = "res://.godot/imported/hud_estaticos.png-591596ea32dd3004177ebd9dc4e3bece.ctex"
@@ -468,3 +469,8 @@ autoplay = &"ruedas"
 z_index = -1
 position = Vector2(177, 612)
 texture = ExtResource("5_mgtrf")
+
+[node name="Lados" type="Sprite2D" parent="." unique_id=1754498949]
+position = Vector2(977.0001, 515)
+scale = Vector2(1.138889, 1.1388888)
+texture = ExtResource("6_v7mo4")

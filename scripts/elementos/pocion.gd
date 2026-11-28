@@ -1,99 +1,99 @@
 extends RigidBody2D
 class_name Pocion
 
+@export var duracion: float = GlobalJuego.pocion_duracion_trayectoria #sta según tu GlobalJuego
+var llenado = Vector4i(0, 0, 0, 0)
 
-@export var duracion: float = GlobalJuego.pocion_duracion_trayectoria
-var llenado = Vector4i(0,0,0,0)
-const ALTURA_MAX = 120.0
-const MAX_UNIDADES = 20
+# Referencias a los sprites (asegúrate de que los nombres coincidan en tu escena)
+@onready var sprite_rojo = $rojo
+@onready var sprite_amarillo = $amarillo
+@onready var sprite_azul = $azul
+@onready var sprite_violeta = $violeta
 
-@onready var rojo = $rojo
-@onready var amarillo = $amarillo
-@onready var azul = $azul
-@onready var violeta = $violeta
+# Altura máxima de cada "unidad" de líquido en píxeles
+@export var altura_por_unidad: float = 0.2
+# Altura máxima real que puede llenar el frasco (ej. 100 px)
+@export var altura_maxima_frasco: float = 50
 
 func _ready():
 	freeze = true
-	GlobalSignal.connect("requerir_llenado",requerir_llenado)
-	rojo.region_enabled = true
-	amarillo.region_enabled = true
-	azul.region_enabled = true
-	violeta.region_enabled = true
-
-	actualizar_visual()
+	GlobalSignal.connect("requerir_llenado", requerir_llenado)
+	
+	# Inicializar los sprites ocultos o vacíos
+	_inicializar_sprite(sprite_rojo)
+	_inicializar_sprite(sprite_amarillo)
+	_inicializar_sprite(sprite_azul)
+	_inicializar_sprite(sprite_violeta)
+	
 	mover()
 
+func _inicializar_sprite(sprite: Sprite2D):
+	# Hacemos que el sprite se dibuje desde su base (offset inferior)
+	# Nota: Asegúrate de configurar el Offset en el inspector o aquí:
+	# sprite.offset = Vector2(0, -sprite.texture.get_height() / 2)
+	sprite.scale.y = 0
+	sprite.visible = false
 
 func mover():
 	global_position = GlobalJuego.pocion_inicial
-
 	var tween = create_tween()
-
 	tween.set_trans(Tween.TRANS_SINE)
 	tween.set_ease(Tween.EASE_OUT)
-
-	tween.tween_property(
-		self,
-		"global_position:x",
-		GlobalJuego.pocion_final.x,
-		duracion
-	)
+	tween.tween_property(self, "global_position:x", GlobalJuego.pocion_final.x, duracion)
 
 func _on_llenado_body_entered(body: Node2D) -> void:
 	if body.collision_layer & 2:
-		
 		var tipo = body.tipo
 		match tipo:
-			0: 
-				llenado.x +=1
-			1: 
-				llenado.y +=1
-			2:
-				llenado.z +=1
-			3:
-				llenado.w +=1
+			0: llenado.x += 1
+			1: llenado.y += 1
+			2: llenado.z += 1
+			3: llenado.w += 1
+		
 		body.queue_free()
-		#actualizar_visual()
-		print (llenado)
+		print(llenado)
+		_actualizar_visuales()
 
-func requerir_llenado(): # solicitar cuanto se lleno
+func _actualizar_visuales():
+	# 1. Actualizar el Rojo (Base)
+	var cantidad_rojo = llenado.x
+	var altura_rojo = cantidad_rojo * altura_por_unidad
+	sprite_rojo.scale.y = altura_rojo / sprite_rojo.texture.get_height()
+	sprite_rojo.visible = cantidad_rojo > 0
+	
+	# 2. Actualizar el Amarillo (Encima del rojo)
+	var cantidad_amarillo = llenado.y
+	var altura_amarillo = cantidad_amarillo * altura_por_unidad
+	if cantidad_amarillo > 0:
+		sprite_amarillo.visible = true
+		sprite_amarillo.scale.y = altura_amarillo / sprite_amarillo.texture.get_height()
+		# Posicionar el amarillo justo arriba del rojo
+		sprite_amarillo.position.y = -altura_rojo
+	else:
+		sprite_amarillo.visible = false
+
+	# 3. Actualizar el Azul (Encima del amarillo)
+	var cantidad_azul = llenado.z
+	var altura_azul = cantidad_azul * altura_por_unidad
+	if cantidad_azul > 0:
+		sprite_azul.visible = true
+		sprite_azul.scale.y = altura_azul / sprite_azul.texture.get_height()
+		# Posicionar el azul justo arriba del amarillo
+		sprite_azul.position.y = -(altura_rojo + altura_amarillo)
+	else:
+		sprite_azul.visible = false
+
+	# 4. Actualizar el Violeta (Tope)
+	var cantidad_violeta = llenado.w
+	var altura_violeta = cantidad_violeta * altura_por_unidad
+	if cantidad_violeta > 0:
+		sprite_violeta.visible = true
+		sprite_violeta.scale.y = altura_violeta / sprite_violeta.texture.get_height()
+		# Posicionar el violeta justo arriba del azul
+		sprite_violeta.position.y = -(altura_rojo + altura_amarillo + altura_azul)
+	else:
+		sprite_violeta.visible = false
+
+func requerir_llenado():
 	GlobalSignal.devuelve_llenado.emit(llenado)
-	
 	queue_free()
-
-func actualizar_visual():
-	var h_rojo = ALTURA_MAX * float(llenado.x) / MAX_UNIDADES
-	var h_amarillo = ALTURA_MAX * float(llenado.y) / MAX_UNIDADES
-	var h_azul = ALTURA_MAX * float(llenado.z) / MAX_UNIDADES
-	var h_violeta = ALTURA_MAX * float(llenado.w) / MAX_UNIDADES
-
-	_actualizar_capa(violeta, h_violeta, 0)
-
-	_actualizar_capa(
-		azul,
-		h_azul,
-		h_violeta
-	)
-
-	_actualizar_capa(
-		amarillo,
-		h_amarillo,
-		h_violeta + h_azul
-	)
-
-	_actualizar_capa(
-		rojo,
-		h_rojo,
-		h_violeta + h_azul + h_amarillo
-	)
-	
-func _actualizar_capa(sprite: Sprite2D, altura_visible: float, offset_desde_abajo: float):
-
-	var rect = sprite.region_rect
-
-	rect.position.y = ALTURA_MAX - altura_visible
-	rect.size.y = altura_visible
-
-	sprite.region_rect = rect
-
-	sprite.position.y = -offset_desde_abajo

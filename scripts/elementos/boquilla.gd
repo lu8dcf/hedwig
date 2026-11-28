@@ -5,10 +5,11 @@ extends Node2D
 @export var tipo: int = 0 # tipo de boquilla
 
 var molecula = preload("res://scenes/elementos/liquido.tscn")
+var activo = false
 
 func _ready():
+	GlobalSignal.connect("dispenser",activar)
 	
-	$Timer.start()
 
 func _on_timer_timeout():
 	for i in range(5):
@@ -20,3 +21,14 @@ func _on_timer_timeout():
 		m.global_position.x += randf_range(-5, 5)
 
 		add_child(m)
+
+
+func activar (tipo_sel,estado):
+	if tipo_sel!=tipo:
+		return
+	if estado:
+		activo=true
+		$Timer.start()
+	else:
+		$Timer.stop()
+		activo=false

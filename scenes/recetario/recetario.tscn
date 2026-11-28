@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://o6fcwmtpx7kc"]
+
+[ext_resource type="Script" uid="uid://bmvj2nurkiafk" path="res://scripts/recetario/recetario.gd" id="1_iggq6"]
+
+[node name="Recetario" type="Node2D" unique_id=1438467247]
+script = ExtResource("1_iggq6")
+usar_ingredientes = true

@@ -17,3 +17,6 @@ signal devuelve_llenado(Vector4i)  # tipo 0,
 
 @warning_ignore("unused_signal")
 signal iniciar_pocion()  # inicia un frasco de pocion
+
+@warning_ignore("unused_signal")
+signal recetaCompleta

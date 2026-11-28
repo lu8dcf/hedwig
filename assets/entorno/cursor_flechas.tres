@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://bekyy6vw0qlao"]
+
+[ext_resource type="Texture2D" uid="uid://qfjj7qkiik1q" path="res://assets/entorno/manos.png" id="1_h7fno"]
+
+[resource]
+atlas = ExtResource("1_h7fno")
+region = Rect2(709, 714, 101, 127)

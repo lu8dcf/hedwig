@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://cy0pynthslvva" path="res://scripts/elementos/pocion.gd" id="1_wmfig"]
 [ext_resource type="Texture2D" uid="uid://5ikglijth6bc" path="res://assets/botellas/botellas_atlas.png" id="2_wmfig"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rnnpv"]
-atlas = ExtResource("2_wmfig")
-region = Rect2(692, 36, 191, 236)
+[ext_resource type="Texture2D" uid="uid://byyv0k8wknd0s" path="res://assets/botellas/botellas_0.png" id="3_hs840"]
+[ext_resource type="Texture2D" uid="uid://ylavmwtcuwym" path="res://assets/botellas/botellas_1.png" id="4_chm6o"]
+[ext_resource type="Texture2D" uid="uid://3xkugd0fvxde" path="res://assets/botellas/botellas_2.png" id="5_5yrkr"]
+[ext_resource type="Texture2D" uid="uid://xv681oqdbng" path="res://assets/botellas/botellas_3.png" id="6_slrwt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rxjli"]
 size = Vector2(191.5, 12.5)
@@ -26,52 +26,66 @@ radius = 39.217342
 size = Vector2(176, 35.25)
 
 [node name="Pocion" type="RigidBody2D" unique_id=120816237]
-position = Vector2(376, 264)
+position = Vector2(0, 8)
 collision_layer = 8
 collision_mask = 3
 mass = 10.0
 script = ExtResource("1_wmfig")
-metadata/_edit_group_ = true
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1392803742]
-position = Vector2(0, -136)
-texture = SubResource("AtlasTexture_rnnpv")
-metadata/_edit_group_ = true
 
 [node name="base" type="CollisionShape2D" parent="." unique_id=317677169]
 position = Vector2(-0.25, -9.75)
 shape = SubResource("RectangleShape2D_rxjli")
 debug_color = Color(0.88189775, 0.24608853, 0.5844512, 0.41960785)
-metadata/_edit_group_ = true
 
 [node name="lado_izq" type="CollisionShape2D" parent="." unique_id=1473849968]
 position = Vector2(-91, -76)
 shape = SubResource("RectangleShape2D_sugfe")
-metadata/_edit_group_ = true
 
 [node name="boca_izq" type="CollisionShape2D" parent="." unique_id=1842517502]
 position = Vector2(-80, -194)
 shape = SubResource("CircleShape2D_sugfe")
-metadata/_edit_group_ = true
 
 [node name="lado_der" type="CollisionShape2D" parent="." unique_id=774824972]
 position = Vector2(94, -78)
 shape = SubResource("RectangleShape2D_50d1r")
-metadata/_edit_group_ = true
 
 [node name="boca_der" type="CollisionShape2D" parent="." unique_id=1512121796]
 position = Vector2(81, -193)
 shape = SubResource("CircleShape2D_50d1r")
-metadata/_edit_group_ = true
 
 [node name="llenado" type="Area2D" parent="." unique_id=234066191]
 position = Vector2(-3, -2)
 collision_layer = 4
 collision_mask = 2
-metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="llenado" unique_id=1816380237]
 position = Vector2(3, -38)
 shape = SubResource("RectangleShape2D_glak1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1392803742]
+position = Vector2(0, -136)
+texture = ExtResource("2_wmfig")
+region_enabled = true
+region_rect = Rect2(692, 36, 191, 236)
+
+[node name="violeta" type="Sprite2D" parent="." unique_id=1676124373]
+position = Vector2(0, -136)
+texture = ExtResource("6_slrwt")
+region_enabled = true
+
+[node name="azul" type="Sprite2D" parent="." unique_id=1492009585]
+position = Vector2(0, -136)
+texture = ExtResource("5_5yrkr")
+region_enabled = true
+
+[node name="amarillo" type="Sprite2D" parent="." unique_id=1508147784]
+position = Vector2(0, -136)
+texture = ExtResource("4_chm6o")
+region_enabled = true
+
+[node name="rojo" type="Sprite2D" parent="." unique_id=1871666039]
+position = Vector2(0, -136)
+texture = ExtResource("3_hs840")
+region_enabled = true
 
 [connection signal="body_entered" from="llenado" to="." method="_on_llenado_body_entered"]

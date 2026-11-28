@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://12dnulv0u7f6"]
+
+[ext_resource type="Script" uid="uid://cqwsrymqfn87r" path="res://scripts/elementos/boquilla.gd" id="1_erqcf"]
+
+[node name="Boquilla" type="Node2D" unique_id=1047358101]
+script = ExtResource("1_erqcf")
+
+[node name="salida" type="Marker2D" parent="." unique_id=1983511851]
+position = Vector2(484, 21)
+
+[node name="Timer" type="Timer" parent="." unique_id=1674547905]
+wait_time = 0.05
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

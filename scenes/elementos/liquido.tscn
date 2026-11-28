@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://dadojy6t0o6oy"]
 
 [ext_resource type="Texture2D" uid="uid://dvcijwrhhs3dy" path="res://icon.svg" id="1_ca1es"]
+[ext_resource type="Script" uid="uid://cfu72cf5opvj1" path="res://scripts/elementos/liquido.gd" id="1_vupyy"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_sugfe"]
 radius = 1.0
 
 [node name="Liquido" type="RigidBody2D" unique_id=986225583]
+script = ExtResource("1_vupyy")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1519529636]
 position = Vector2(1.4901161e-08, 1.4901161e-08)

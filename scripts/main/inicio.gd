@@ -25,12 +25,12 @@ func probar_dispenser():
 	GlobalSignal.dispenser.emit(0,true)
 	await get_tree().create_timer(2.0).timeout
 	GlobalSignal.dispenser.emit(1,true)
-	GlobalSignal.dispenser.emit(0,false)
+	#GlobalSignal.dispenser.emit(0,false)
 	await get_tree().create_timer(2.0).timeout
 	GlobalSignal.dispenser.emit(2,true)
-	GlobalSignal.dispenser.emit(1,false)
+	#GlobalSignal.dispenser.emit(1,false)
 	await get_tree().create_timer(2.0).timeout
 	GlobalSignal.dispenser.emit(3,true)
-	GlobalSignal.dispenser.emit(2,false)
+	#GlobalSignal.dispenser.emit(2,false)
 	await get_tree().create_timer(2.0).timeout
-	GlobalSignal.dispenser.emit(3,false)
+	#GlobalSignal.dispenser.emit(3,false)

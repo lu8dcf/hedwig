@@ -11,4 +11,4 @@ var pocion_inicial = Vector2(-50,600)
 
 # Posicion final de la Pocion
 var pocion_final = Vector2(1000,600)
-var pocion_duracion_trayectoria = 15
+var pocion_duracion_trayectoria = 20

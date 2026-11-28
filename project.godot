@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="hedwig"
-run/main_scene="uid://d1hq8r3uxnqym"
+run/main_scene="uid://cq340mhtes3l6"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -26,6 +26,7 @@ window/size/viewport_width=1920
 window/size/viewport_height=1080
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+mouse_cursor/custom_image="uid://bekyy6vw0qlao"
 
 [file_customization]
 

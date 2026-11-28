@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://b725xolkw21hk" path="res://scripts/hud/hud.gd" id="1_48c2t"]
 [ext_resource type="Texture2D" uid="uid://wa1u0vl18px5" path="res://assets/entorno/fondo.png" id="2_0bx4p"]
 [ext_resource type="Texture2D" uid="uid://cirmyn2j4cdvw" path="res://assets/entorno/hud_estaticos.png" id="3_mgtrf"]
-[ext_resource type="Texture2D" uid="uid://2d38yrc5tfa4" path="res://assets/entorno/cinta completa.png" id="4_v7mo4"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_n56i7"]
 load_path = "res://.godot/imported/hud_estaticos.png-591596ea32dd3004177ebd9dc4e3bece.ctex"
@@ -30,210 +29,28 @@ region = Rect2(1358, 0, 336, 397)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gnnht"]
 atlas = ExtResource("3_mgtrf")
-region = Rect2(202, 837, 300, 243)
+region = Rect2(199, 789, 304, 291)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6m6d0"]
-size = Vector2(250, 70)
+size = Vector2(250, 120)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_u2s2u"]
 atlas = ExtResource("3_mgtrf")
-region = Rect2(608, 837, 301, 243)
+region = Rect2(609, 785, 299, 295)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vtjvh"]
 atlas = ExtResource("3_mgtrf")
-region = Rect2(1012, 837, 301, 243)
+region = Rect2(1013, 814, 300, 266)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1slcw"]
 atlas = ExtResource("3_mgtrf")
-region = Rect2(1414, 837, 301, 243)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_go0ap"]
-atlas = ExtResource("4_v7mo4")
-region = Rect2(0, 0, 1920, 180)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_nhd55"]
-atlas = ExtResource("4_v7mo4")
-region = Rect2(0, 180, 1920, 180)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_q6mn5"]
-atlas = ExtResource("4_v7mo4")
-region = Rect2(0, 360, 1920, 180)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8nkf1"]
-atlas = ExtResource("4_v7mo4")
-region = Rect2(0, 540, 1920, 180)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_558d4"]
-atlas = ExtResource("4_v7mo4")
-region = Rect2(0, 720, 1920, 180)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4m1a1"]
-atlas = ExtResource("4_v7mo4")
-region = Rect2(0, 900, 1920, 180)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_iioc1"]
-atlas = ExtResource("4_v7mo4")
-region = Rect2(0, 1080, 1920, 180)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_567j1"]
-atlas = ExtResource("4_v7mo4")
-region = Rect2(0, 1260, 1920, 180)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_nsgyl"]
-atlas = ExtResource("4_v7mo4")
-region = Rect2(0, 1440, 1920, 180)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jjjd2"]
-atlas = ExtResource("4_v7mo4")
-region = Rect2(0, 1620, 1920, 180)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8vblv"]
-atlas = ExtResource("4_v7mo4")
-region = Rect2(0, 1800, 1920, 180)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ccb21"]
-atlas = ExtResource("4_v7mo4")
-region = Rect2(0, 1980, 1920, 180)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_udak2"]
-atlas = ExtResource("4_v7mo4")
-region = Rect2(0, 2160, 1920, 180)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7pnlf"]
-atlas = ExtResource("4_v7mo4")
-region = Rect2(0, 2340, 1920, 180)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_a0exy"]
-atlas = ExtResource("4_v7mo4")
-region = Rect2(0, 2520, 1920, 180)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bluaa"]
-atlas = ExtResource("4_v7mo4")
-region = Rect2(0, 2700, 1920, 180)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bbrgr"]
-atlas = ExtResource("4_v7mo4")
-region = Rect2(0, 2880, 1920, 180)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_3fmw6"]
-atlas = ExtResource("4_v7mo4")
-region = Rect2(0, 3060, 1920, 180)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2dqaf"]
-atlas = ExtResource("4_v7mo4")
-region = Rect2(0, 3240, 1920, 180)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4vn1o"]
-atlas = ExtResource("4_v7mo4")
-region = Rect2(0, 3420, 1920, 180)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_pjbv8"]
-atlas = ExtResource("4_v7mo4")
-region = Rect2(0, 3600, 1920, 180)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_eiuad"]
-atlas = ExtResource("4_v7mo4")
-region = Rect2(0, 3780, 1920, 180)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ncrl3"]
-atlas = ExtResource("4_v7mo4")
-region = Rect2(0, 3960, 1920, 180)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rbny8"]
-atlas = ExtResource("4_v7mo4")
-region = Rect2(0, 4140, 1920, 180)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_v3rms"]
-atlas = ExtResource("4_v7mo4")
-region = Rect2(0, 4320, 1920, 180)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bxlf6"]
-atlas = ExtResource("4_v7mo4")
-region = Rect2(0, 4500, 1920, 180)
+region = Rect2(1415, 782, 300, 298)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_k1rfm"]
 animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_go0ap")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_nhd55")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_q6mn5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8nkf1")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_558d4")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_4m1a1")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_iioc1")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_567j1")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_nsgyl")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_jjjd2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8vblv")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ccb21")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_udak2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_7pnlf")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_a0exy")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_bluaa")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_bbrgr")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_3fmw6")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_2dqaf")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_4vn1o")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_pjbv8")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_eiuad")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ncrl3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rbny8")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_v3rms")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_bxlf6")
-}],
+"frames": [],
 "loop": 1,
-"name": &"default",
+"name": &"animacion",
 "speed": 5.0
 }]
 
@@ -382,7 +199,8 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -243.0
+offset_top = -231.0
+offset_bottom = 67.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/separation = 70
@@ -393,7 +211,7 @@ layout_mode = 2
 texture = SubResource("AtlasTexture_gnnht")
 
 [node name="Ingresiente0" type="TouchScreenButton" parent="ContendorTopping/topping0" unique_id=39616732]
-position = Vector2(151, 43)
+position = Vector2(151, 62)
 shape = SubResource("RectangleShape2D_6m6d0")
 
 [node name="topping1" type="TextureRect" parent="ContendorTopping" unique_id=1090858756]
@@ -401,7 +219,7 @@ layout_mode = 2
 texture = SubResource("AtlasTexture_u2s2u")
 
 [node name="Ingresiente0" type="TouchScreenButton" parent="ContendorTopping/topping1" unique_id=173868731]
-position = Vector2(151, 43)
+position = Vector2(151, 62)
 shape = SubResource("RectangleShape2D_6m6d0")
 
 [node name="topping2" type="TextureRect" parent="ContendorTopping" unique_id=1907978802]
@@ -409,7 +227,7 @@ layout_mode = 2
 texture = SubResource("AtlasTexture_vtjvh")
 
 [node name="Ingresiente0" type="TouchScreenButton" parent="ContendorTopping/topping2" unique_id=395423757]
-position = Vector2(151, 43)
+position = Vector2(151, 62)
 shape = SubResource("RectangleShape2D_6m6d0")
 
 [node name="topping3" type="TextureRect" parent="ContendorTopping" unique_id=1948091338]
@@ -417,13 +235,14 @@ layout_mode = 2
 texture = SubResource("AtlasTexture_1slcw")
 
 [node name="Ingresiente0" type="TouchScreenButton" parent="ContendorTopping/topping3" unique_id=1191521575]
-position = Vector2(151, 43)
+position = Vector2(151, 62)
 shape = SubResource("RectangleShape2D_6m6d0")
 
 [node name="Cinta" type="AnimatedSprite2D" parent="." unique_id=1649303779]
 position = Vector2(960, 895)
 sprite_frames = SubResource("SpriteFrames_k1rfm")
-frame_progress = 0.9655299
+animation = &"animacion"
+frame_progress = 0.2618833
 
 [node name="RuedaIzq" type="TextureRect" parent="." unique_id=853479253]
 layout_mode = 1

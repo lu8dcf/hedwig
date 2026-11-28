@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://cq340mhtes3l6"]
+
+[ext_resource type="Script" uid="uid://bpuuthihdtkm4" path="res://scripts/main/main_menu.gd" id="1_w6ykx"]
+[ext_resource type="Texture2D" uid="uid://b7dwcbw325m6u" path="res://assets/menu/menu.png" id="2_hiibk"]
+[ext_resource type="FontFile" uid="uid://bny4vxvxu861x" path="res://assets/fuentes/Citadel of Blackrose.ttf" id="3_75pso"]
+[ext_resource type="Texture2D" uid="uid://cx8syhdra7w0p" path="res://assets/menu/botones.png" id="3_swlpu"]
+[ext_resource type="Texture2D" uid="uid://cm0bkbbxnl5jd" path="res://assets/menu/botones_selecionados.png" id="4_nm0l4"]
+[ext_resource type="Texture2D" uid="uid://dmj2om7ja4jdo" path="res://assets/menu/botones_vacios.png" id="5_cnht7"]
+[ext_resource type="Script" uid="uid://bokcml6j4ng42" path="res://scenes/main/boton_salir.gd" id="5_nm0l4"]
+[ext_resource type="Script" uid="uid://bqifl40q4ewbu" path="res://scenes/main/texture_button.gd" id="6_75pso"]
+[ext_resource type="Script" uid="uid://dm5knts8cy4e" path="res://scenes/main/boton_jugar.gd" id="6_bxtry"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_dklp6"]
+line_spacing = 11.66
+paragraph_spacing = 8.215
+font = ExtResource("3_75pso")
+font_size = 224
+font_color = Color(0.7792914, 0.7792914, 0.7792913, 1)
+shadow_size = 37
+shadow_color = Color(0.07683582, 0.07683582, 0.07683582, 0.67058825)
+shadow_offset = Vector2(8.115, 0.445)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uek14"]
+atlas = ExtResource("3_swlpu")
+region = Rect2(1333, 577, 324, 446)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wjt8m"]
+atlas = ExtResource("5_cnht7")
+region = Rect2(1333, 577, 324, 446)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ln1d1"]
+atlas = ExtResource("4_nm0l4")
+region = Rect2(1333, 577, 324, 446)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fodb4"]
+atlas = ExtResource("3_swlpu")
+region = Rect2(753, 540, 427, 479)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1s07c"]
+atlas = ExtResource("5_cnht7")
+region = Rect2(753, 540, 427, 479)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p8jiu"]
+atlas = ExtResource("4_nm0l4")
+region = Rect2(753, 540, 449, 503)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dklp6"]
+atlas = ExtResource("3_swlpu")
+region = Rect2(84, 444, 557, 573)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1m2kl"]
+atlas = ExtResource("5_cnht7")
+region = Rect2(84, 444, 557, 573)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0minr"]
+atlas = ExtResource("4_nm0l4")
+region = Rect2(84, 444, 557, 573)
+
+[node name="main_menu" type="Control" unique_id=1672379731]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_w6ykx")
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1481576331]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_hiibk")
+
+[node name="Label" type="Label" parent="TextureRect" unique_id=1372234858]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 32.0
+offset_top = 179.00002
+offset_right = -61.0
+offset_bottom = 58.0
+rotation = 0.05588769
+text = "La Botica de Voldi"
+label_settings = SubResource("LabelSettings_dklp6")
+
+[node name="BotonSalir" type="TextureButton" parent="TextureRect" unique_id=1274054566]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1386.0
+offset_top = 570.0
+offset_right = 1710.0
+offset_bottom = 1016.0
+toggle_mode = true
+texture_normal = SubResource("AtlasTexture_uek14")
+texture_pressed = SubResource("AtlasTexture_wjt8m")
+texture_hover = SubResource("AtlasTexture_ln1d1")
+script = ExtResource("5_nm0l4")
+
+[node name="BotnVolumen" type="TextureButton" parent="TextureRect" unique_id=1386254872]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 806.0
+offset_top = 538.0
+offset_right = 1233.0
+offset_bottom = 1017.0
+toggle_mode = true
+texture_normal = SubResource("AtlasTexture_fodb4")
+texture_pressed = SubResource("AtlasTexture_1s07c")
+texture_hover = SubResource("AtlasTexture_p8jiu")
+script = ExtResource("6_75pso")
+
+[node name="BotonJugar" type="TextureButton" parent="TextureRect" unique_id=1938385558]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 103.0
+offset_top = 431.0
+offset_right = 660.0
+offset_bottom = 1004.0
+toggle_mode = true
+texture_normal = SubResource("AtlasTexture_dklp6")
+texture_pressed = SubResource("AtlasTexture_1m2kl")
+texture_hover = SubResource("AtlasTexture_0minr")
+script = ExtResource("6_bxtry")

@@ -1,7 +1,11 @@
 [gd_scene format=3 uid="uid://bel2i5p12xvmw"]
 
-[ext_resource type="Texture2D" uid="uid://b4oqvya4tv7u0" path="res://assets/botellas/botella_1.png" id="1_27uy0"]
 [ext_resource type="Script" uid="uid://cy0pynthslvva" path="res://scripts/elementos/pocion.gd" id="1_wmfig"]
+[ext_resource type="Texture2D" uid="uid://5ikglijth6bc" path="res://assets/botellas/botellas_atlas.png" id="2_wmfig"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rnnpv"]
+atlas = ExtResource("2_wmfig")
+region = Rect2(27, 476, 217, 235)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rxjli"]
 size = Vector2(185, 5)
@@ -31,7 +35,7 @@ metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1392803742]
 position = Vector2(2, -131)
-texture = ExtResource("1_27uy0")
+texture = SubResource("AtlasTexture_rnnpv")
 metadata/_edit_group_ = true
 
 [node name="base" type="CollisionShape2D" parent="." unique_id=317677169]

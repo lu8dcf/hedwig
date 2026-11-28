@@ -8,7 +8,7 @@ radius = 2.0
 
 [node name="Liquido" type="RigidBody2D" unique_id=986225583]
 collision_layer = 2
-collision_mask = 5
+collision_mask = 13
 mass = 0.01
 script = ExtResource("1_vupyy")
 

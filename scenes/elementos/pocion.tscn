@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bel2i5p12xvmw"]
 
 [ext_resource type="Texture2D" uid="uid://b4oqvya4tv7u0" path="res://assets/botellas/botella_1.png" id="1_27uy0"]
+[ext_resource type="Script" uid="uid://cy0pynthslvva" path="res://scripts/elementos/pocion.gd" id="1_wmfig"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rxjli"]
 size = Vector2(185, 5)
@@ -21,40 +22,52 @@ radius = 39.217342
 size = Vector2(177, 168)
 
 [node name="Pocion" type="RigidBody2D" unique_id=120816237]
-position = Vector2(-107, 131)
+position = Vector2(456, 280)
 collision_layer = 8
 collision_mask = 3
 mass = 10.0
+script = ExtResource("1_wmfig")
+metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1392803742]
-position = Vector2(107, -266)
+position = Vector2(2, -131)
 texture = ExtResource("1_27uy0")
+metadata/_edit_group_ = true
 
 [node name="base" type="CollisionShape2D" parent="." unique_id=317677169]
-position = Vector2(108, -141)
+position = Vector2(3, -6)
 shape = SubResource("RectangleShape2D_rxjli")
+metadata/_edit_group_ = true
 
 [node name="lado_izq" type="CollisionShape2D" parent="." unique_id=1473849968]
-position = Vector2(14, -211)
+position = Vector2(-91, -76)
 shape = SubResource("RectangleShape2D_sugfe")
+metadata/_edit_group_ = true
 
 [node name="boca_izq" type="CollisionShape2D" parent="." unique_id=1842517502]
-position = Vector2(25, -329)
+position = Vector2(-80, -194)
 shape = SubResource("CircleShape2D_sugfe")
+metadata/_edit_group_ = true
 
 [node name="lado_der" type="CollisionShape2D" parent="." unique_id=774824972]
-position = Vector2(199, -213)
+position = Vector2(94, -78)
 shape = SubResource("RectangleShape2D_50d1r")
+metadata/_edit_group_ = true
 
 [node name="boca_der" type="CollisionShape2D" parent="." unique_id=1512121796]
-position = Vector2(186, -328)
+position = Vector2(81, -193)
 shape = SubResource("CircleShape2D_50d1r")
+metadata/_edit_group_ = true
 
 [node name="llenado" type="Area2D" parent="." unique_id=234066191]
-position = Vector2(102, -137)
+position = Vector2(-3, -2)
 collision_layer = 4
 collision_mask = 2
+metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="llenado" unique_id=1816380237]
 position = Vector2(4.5, -93)
 shape = SubResource("RectangleShape2D_glak1")
+metadata/_edit_group_ = true
+
+[connection signal="body_entered" from="llenado" to="." method="_on_llenado_body_entered"]

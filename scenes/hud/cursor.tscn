@@ -5,15 +5,15 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_k1rfm"]
 atlas = ExtResource("2_4p78i")
-region = Rect2(709, 714, 99, 127)
+region = Rect2(681, 714, 105, 127)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6m6d0"]
 atlas = ExtResource("2_4p78i")
-region = Rect2(816, 714, 104, 127)
+region = Rect2(810, 731, 110, 102)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_d433u"]
 atlas = ExtResource("2_4p78i")
-region = Rect2(816, 714, 104, 127)
+region = Rect2(810, 731, 110, 102)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_afcwt"]
 atlas = ExtResource("2_4p78i")

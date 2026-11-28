@@ -1,0 +1,24 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://bekyy6vw0qlao"]
+
+[ext_resource type="Texture2D" uid="uid://qfjj7qkiik1q" path="res://assets/entorno/manos.png" id="1_h7fno"]
+[ext_resource type="Script" uid="uid://cgv3or1serbpl" path="res://scripts/hud/cursores.gd" id="2_8gvjn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bcky3"]
+atlas = ExtResource("1_h7fno")
+region = Rect2(816, 714, 104, 127)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h7fno"]
+atlas = ExtResource("1_h7fno")
+region = Rect2(709, 714, 99, 127)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8gvjn"]
+atlas = ExtResource("1_h7fno")
+region = Rect2(816, 714, 104, 127)
+
+[resource]
+atlas = ExtResource("1_h7fno")
+region = Rect2(709, 714, 101, 127)
+script = ExtResource("2_8gvjn")
+cursor_normal = SubResource("AtlasTexture_h7fno")
+cursor_presionado = SubResource("AtlasTexture_8gvjn")
+cursor_hover = SubResource("AtlasTexture_bcky3")

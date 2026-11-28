@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://dsk3smyehhp06"]
+
+[ext_resource type="Script" uid="uid://cgv3or1serbpl" path="res://scripts/hud/cursores.gd" id="1_5avft"]
+[ext_resource type="Texture2D" uid="uid://qfjj7qkiik1q" path="res://assets/entorno/manos.png" id="2_4p78i"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k1rfm"]
+atlas = ExtResource("2_4p78i")
+region = Rect2(709, 714, 99, 127)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6m6d0"]
+atlas = ExtResource("2_4p78i")
+region = Rect2(816, 714, 104, 127)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d433u"]
+atlas = ExtResource("2_4p78i")
+region = Rect2(816, 714, 104, 127)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_afcwt"]
+atlas = ExtResource("2_4p78i")
+region = Rect2(937, 728, 85, 103)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_103g6"]
+atlas = ExtResource("2_4p78i")
+region = Rect2(799, 409, 153, 157)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qam0i"]
+atlas = ExtResource("2_4p78i")
+region = Rect2(835, 584, 99, 114)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v5jt2"]
+atlas = ExtResource("2_4p78i")
+region = Rect2(995, 586, 99, 102)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k2oy4"]
+atlas = ExtResource("2_4p78i")
+region = Rect2(994, 448, 98, 108)
+
+[node name="Cursor" type="Node2D" unique_id=1383709169]
+script = ExtResource("1_5avft")
+cursor_normal = SubResource("AtlasTexture_k1rfm")
+cursor_presionado = SubResource("AtlasTexture_6m6d0")
+cursor_hover = SubResource("AtlasTexture_d433u")
+cursor_agarrando_nada = SubResource("AtlasTexture_afcwt")
+cursor_agarrando_topping0 = SubResource("AtlasTexture_103g6")
+cursor_agarrando_topping1 = SubResource("AtlasTexture_qam0i")
+cursor_agarrando_topping2 = SubResource("AtlasTexture_v5jt2")
+cursor_agarrando_topping3 = SubResource("AtlasTexture_k2oy4")

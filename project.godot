@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 GlobalJuego="*uid://bgfwbdsagn07u"
 GlobalSignal="*uid://bta7qfebr4am6"
+Cursor="*uid://dsk3smyehhp06"
 
 [display]
 
@@ -26,7 +27,6 @@ window/size/viewport_width=1920
 window/size/viewport_height=1080
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
-mouse_cursor/custom_image="uid://bekyy6vw0qlao"
 
 [file_customization]
 
@@ -36,6 +36,10 @@ folder_colors={
 "res://scenes/": "red",
 "res://scripts/": "yellow"
 }
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
 
 [layer_names]
 

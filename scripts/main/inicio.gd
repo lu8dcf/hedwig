@@ -1,7 +1,8 @@
 extends Node2D
 
+var dispenser_scene = preload("res://scenes/elementos/boquilla.tscn")
+var pocion_scene = preload("res://scenes/elementos/pocion.tscn")
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
 
@@ -9,3 +10,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+
+func colocar_dispenser():
+	for i in range(4):
+		pass

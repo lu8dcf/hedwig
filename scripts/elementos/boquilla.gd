@@ -2,10 +2,12 @@ extends Node2D
 
 
 @onready var salida = $salida
+@export var tipo: int = 0 # tipo de boquilla
 
 var molecula = preload("res://scenes/elementos/liquido.tscn")
 
 func _ready():
+	
 	$Timer.start()
 
 func _on_timer_timeout():

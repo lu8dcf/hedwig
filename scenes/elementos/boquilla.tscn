@@ -6,7 +6,7 @@
 script = ExtResource("1_erqcf")
 
 [node name="salida" type="Marker2D" parent="." unique_id=1983511851]
-position = Vector2(484, 21)
+position = Vector2(0, 1)
 
 [node name="Timer" type="Timer" parent="." unique_id=1674547905]
 wait_time = 0.05

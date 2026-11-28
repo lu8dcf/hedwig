@@ -11,5 +11,6 @@ script = ExtResource("1_1wy6o")
 [node name="Piso" parent="." unique_id=1844290528 instance=ExtResource("2_vltrp")]
 
 [node name="Boquilla" parent="." unique_id=1047358101 instance=ExtResource("3_rnnpv")]
+visible = false
 
 [node name="Pocion" parent="." unique_id=1871255827 instance=ExtResource("4_rnnpv")]

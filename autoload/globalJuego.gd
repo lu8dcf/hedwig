@@ -2,4 +2,4 @@ extends Node
 
 
 # Ubicacion de los dispenser
-var pos_dispenser = [Vector2(30,40),Vector2(130,40),Vector2(230,40),Vector2(330,40)]
+var pos_dispenser = [Vector2(150,40),Vector2(250,40),Vector2(350,40),Vector2(450,40)]

@@ -1,32 +1,32 @@
 [gd_scene format=3 uid="uid://bel2i5p12xvmw"]
 
-[ext_resource type="Texture2D" uid="uid://dvcijwrhhs3dy" path="res://icon.svg" id="1_27uy0"]
+[ext_resource type="Texture2D" uid="uid://b4oqvya4tv7u0" path="res://assets/botellas/botella_1.png" id="1_27uy0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rxjli"]
-size = Vector2(124, 16)
+size = Vector2(185, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sugfe"]
-size = Vector2(21, 115)
+size = Vector2(21, 152.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_50d1r"]
-size = Vector2(20, 116)
+size = Vector2(20, 151)
 
-[node name="Pocion" type="RigidBody2D" unique_id=1871255827]
+[node name="Pocion" type="RigidBody2D" unique_id=120816237]
 position = Vector2(-107, 131)
+mass = 10.0
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=619528932]
-position = Vector2(613, 467.5)
-scale = Vector2(1, 0.2578125)
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1392803742]
+position = Vector2(598, 345)
 texture = ExtResource("1_27uy0")
 
 [node name="base" type="CollisionShape2D" parent="." unique_id=317677169]
-position = Vector2(603, 472)
+position = Vector2(598.5, 469)
 shape = SubResource("RectangleShape2D_rxjli")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1473849968]
-position = Vector2(552, 412)
+position = Vector2(503, 393.25)
 shape = SubResource("RectangleShape2D_sugfe")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=774824972]
-position = Vector2(656, 419)
+position = Vector2(692, 392.5)
 shape = SubResource("RectangleShape2D_50d1r")

@@ -1,19 +1,19 @@
 [gd_scene format=3 uid="uid://dadojy6t0o6oy"]
 
-[ext_resource type="Texture2D" uid="uid://dvcijwrhhs3dy" path="res://icon.svg" id="1_ca1es"]
 [ext_resource type="Script" uid="uid://cfu72cf5opvj1" path="res://scripts/elementos/liquido.gd" id="1_vupyy"]
+[ext_resource type="Texture2D" uid="uid://5pehgdioye1d" path="res://assets/cartoon_eid_chocolate_box_5.png" id="2_vupyy"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_sugfe"]
-radius = 1.0
+radius = 2.0
 
 [node name="Liquido" type="RigidBody2D" unique_id=986225583]
-mass = 0.1
+mass = 0.01
 script = ExtResource("1_vupyy")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1519529636]
-position = Vector2(1.4901161e-08, 1.4901161e-08)
-scale = Vector2(0.01318359, 0.013183605)
-texture = ExtResource("1_ca1es")
+position = Vector2(5.9604645e-08, 5.9604645e-08)
+scale = Vector2(0.0034247437, 0.0034403687)
+texture = ExtResource("2_vupyy")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1845636291]
 shape = SubResource("CircleShape2D_sugfe")

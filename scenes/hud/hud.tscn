@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://wa1u0vl18px5" path="res://assets/entorno/fondo.png" id="2_0bx4p"]
 [ext_resource type="Texture2D" uid="uid://cirmyn2j4cdvw" path="res://assets/entorno/hud_estaticos.png" id="3_mgtrf"]
 [ext_resource type="Texture2D" uid="uid://cekq5xn1tp0y1" path="res://assets/entorno/cinta completa.png" id="4_v7mo4"]
+[ext_resource type="Texture2D" uid="uid://eoeo16s7u8y5" path="res://assets/entorno/salida.png" id="5_mgtrf"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_n56i7"]
 load_path = "res://.godot/imported/hud_estaticos.png-591596ea32dd3004177ebd9dc4e3bece.ctex"
@@ -154,7 +155,7 @@ region = Rect2(0, 5600, 1920, 224)
 [sub_resource type="SpriteFrames" id="SpriteFrames_k1rfm"]
 animations = [{
 "frames": [{
-"duration": 0.5,
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_0bx4p")
 }, {
 "duration": 1.0,
@@ -278,7 +279,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_vyxmn"]
 resource_name = "ruedas"
-length = 7.0
+length = 15.0
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -287,7 +288,7 @@ tracks/0/path = NodePath("RuedaIzq:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 7),
+"times": PackedFloat32Array(0, 15),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [0.0, 6.2831855]
@@ -299,7 +300,7 @@ tracks/1/path = NodePath("RuedaDer:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 7),
+"times": PackedFloat32Array(0, 15),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [0.0, 6.2831855]
@@ -321,6 +322,7 @@ grow_vertical = 2
 script = ExtResource("1_48c2t")
 
 [node name="Fondo" type="TextureRect" parent="." unique_id=1280846424]
+z_index = -6
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -425,27 +427,29 @@ shape = SubResource("RectangleShape2D_6m6d0")
 position = Vector2(960, 895)
 sprite_frames = SubResource("SpriteFrames_k1rfm")
 animation = &"animacion"
-frame_progress = 0.78990483
+autoplay = "animacion"
+frame_progress = 0.6770887
 
 [node name="RuedaIzq" type="TextureRect" parent="." unique_id=853479253]
 layout_mode = 1
-offset_left = 56.0
-offset_top = 836.0
-offset_right = 208.0
-offset_bottom = 989.0
+offset_left = 37.0
+offset_top = 835.0
+offset_right = 189.0
+offset_bottom = 988.0
 pivot_offset = Vector2(72, 80)
 texture = SubResource("AtlasTexture_k2oy4")
 
 [node name="RuedaDer" type="TextureRect" parent="." unique_id=1218822972]
 layout_mode = 0
-offset_left = 1752.0
-offset_top = 844.0
-offset_right = 1904.0
-offset_bottom = 997.0
+offset_left = 1750.0
+offset_top = 834.0
+offset_right = 1902.0
+offset_bottom = 987.0
 pivot_offset = Vector2(80, 80)
 texture = SubResource("AtlasTexture_rcbvd")
 
 [node name="SalidaBotella" type="TextureRect" parent="." unique_id=31084400]
+z_index = 2
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -459,3 +463,8 @@ texture = SubResource("AtlasTexture_v5jt2")
 [node name="Animaciones" type="AnimationPlayer" parent="." unique_id=725004646]
 libraries/ = SubResource("AnimationLibrary_t335x")
 autoplay = &"ruedas"
+
+[node name="Salida" type="Sprite2D" parent="." unique_id=547317997]
+z_index = -1
+position = Vector2(177, 612)
+texture = ExtResource("5_mgtrf")

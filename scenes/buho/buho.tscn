@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dpvgthvrs7vy"]
+
+[ext_resource type="Script" uid="uid://bcwnifn0xmjl3" path="res://scripts/buho/buho.gd" id="1_h7vgp"]
+[ext_resource type="Texture2D" uid="uid://oa3fjn257a7d" path="res://assets/entorno/buo_2.png" id="2_5gstt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h4t55"]
+size = Vector2(269, 437)
+
+[node name="buho" type="Node2D" unique_id=70963102]
+script = ExtResource("1_h7vgp")
+
+[node name="Buo2" type="Sprite2D" parent="." unique_id=337702507]
+texture = ExtResource("2_5gstt")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2075270730]
+position = Vector2(69.04, 0)
+scale = Vector2(1.075, 1.075)
+collision_layer = 33
+collision_mask = 13
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1831050539]
+position = Vector2(-49.499996, 47.5)
+shape = SubResource("RectangleShape2D_h4t55")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

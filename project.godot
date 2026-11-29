@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 GlobalJuego="*uid://bgfwbdsagn07u"
 GlobalSignal="*uid://bta7qfebr4am6"
 Cursor="*uid://dsk3smyehhp06"
+GlobalSonido="*uid://bsm0ab2o16774"
 
 [display]
 
@@ -47,6 +48,7 @@ pointing/emulate_touch_from_mouse=true
 2d_physics/layer_2="liquido"
 2d_physics/layer_3="llenado"
 2d_physics/layer_4="pocion"
+2d_physics/layer_6="buho"
 
 [physics]
 

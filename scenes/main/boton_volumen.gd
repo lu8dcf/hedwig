@@ -1,10 +1,17 @@
 extends TextureButton
 
+var silenciado: bool = false
 
 func _ready() -> void:
+	mouse_entered.connect(_on_mouse_entered)
 	pressed.connect(volumen)
 
+func _on_mouse_entered() -> void:
+	GlobalSonido.sonidoHover(global_position)
+
+
 func volumen() -> void:
-	await get_tree().create_timer(0.5).timeout
-	var bus = AudioServer.get_bus_index("Master")
-	AudioServer.set_bus_mute(bus, not AudioServer.is_bus_mute(bus))
+	print("Botón de volumen presionado")
+	silenciado = not silenciado
+	GlobalSonido.toggle_silenciar_audio(silenciado, "Master")
+	print("Mute Master:", AudioServer.is_bus_mute(0))

@@ -4,7 +4,8 @@ var es_topping: bool = false
 @onready var imagen: TextureRect = %imagen
 
 func _ready() -> void:
-	
+	add_to_group("ingrediente")
+
 	if imagen.texture is AtlasTexture:
 		imagen.texture = imagen.texture.duplicate()
 	actualizar_tipo()

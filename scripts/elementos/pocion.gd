@@ -31,8 +31,9 @@ func _ready():
 	_inicializar_sprite(sprite_amarillo)
 	_inicializar_sprite(sprite_azul)
 	_inicializar_sprite(sprite_violeta)
-	
-	mover()
+	global_position = GlobalJuego.pocion_inicial
+	GlobalSignal.connect("empezarPocion",mover)
+
 func obtener_contenido() -> Vector4i:
 	var vector_normalizado = Vector4i(
 		1 if llenado.x > 0 else 0,
@@ -52,7 +53,7 @@ func _inicializar_sprite(sprite: Sprite2D):
 	sprite.visible = false
 
 func mover():
-	global_position = GlobalJuego.pocion_inicial
+	
 	var tween = create_tween()
 	tween.set_trans(Tween.TRANS_SINE)
 	tween.set_ease(Tween.EASE_OUT)

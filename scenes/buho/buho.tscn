@@ -7,6 +7,7 @@
 size = Vector2(269, 437)
 
 [node name="buho" type="Node2D" unique_id=70963102]
+z_index = -2
 script = ExtResource("1_h7vgp")
 
 [node name="Buo2" type="Sprite2D" parent="." unique_id=337702507]

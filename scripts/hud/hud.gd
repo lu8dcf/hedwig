@@ -38,7 +38,8 @@ func _ready() -> void:
 	ingrediente_3.released.connect(_on_ingrediente_released.bind(3))
 	
 	areas_palancas()
-	
+	GlobalSignal.connect("eliminarIngredientes",eliminarIngredientes)
+
 	#GlobalSignal.emit_signal("iniciar_pocion")
 	crear_pocion()
 	for i in range(4):
@@ -85,6 +86,7 @@ func _on_ingrediente_released(tipo: int) -> void:
 	var ingrediente = INGREDIENTE.instantiate()
 	ingrediente.tipo = tipo
 	ingrediente.global_position = pos_mouse
+	
 	add_child(ingrediente)
 	
 	GlobalJuego.ingrediente_en_mano = -1
@@ -93,3 +95,7 @@ func _on_ingrediente_released(tipo: int) -> void:
 func crear_pocion()->void:
 	var pocion = pocion_scene.instantiate()
 	add_child(pocion)
+
+
+func eliminarIngredientes()->void:
+	get_tree().call_group("ingrediente", "queue_free")

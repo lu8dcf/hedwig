@@ -39,4 +39,5 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 			#print("¡ncorrecto! Los tintes no coinciden con la receta.")
 			GlobalSignal.emit_signal("mezclaIncorrecta")
 		#destruir la pocion para terminar el ciclo
+		GlobalSignal.emit_signal("eliminarIngredientes")
 		area.get_parent().queue_free()

@@ -17,11 +17,12 @@ var pocion_duracion_trayectoria = 60
 var ingrediente_en_mano = -1
 
 var vidas :int = 3
-var pedidos_entregados:int =0
+var puntaje:int =0
 
 
 func resetear_variables()->void:
 	vidas = 3
 	ingrediente_en_mano = -1
-	pedidos_entregados = 0
+	puntaje = 0
+	
 	

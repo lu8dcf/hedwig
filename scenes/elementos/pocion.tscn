@@ -23,10 +23,13 @@ size = Vector2(8, 151)
 [sub_resource type="CircleShape2D" id="CircleShape2D_50d1r"]
 radius = 39.217342
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k1rfm"]
+size = Vector2(176, 35.25)
+
 [node name="Pocion" type="RigidBody2D" unique_id=120816237 groups=["pocion"]]
 position = Vector2(0, 8)
-collision_layer = 10
-collision_mask = 35
+collision_layer = 8
+collision_mask = 3
 mass = 10.0
 script = ExtResource("1_wmfig")
 
@@ -54,6 +57,11 @@ shape = SubResource("CircleShape2D_50d1r")
 [node name="llenado" type="Area2D" parent="." unique_id=234066191 groups=["pocion"]]
 position = Vector2(-3, -2)
 collision_layer = 4
+collision_mask = 50
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="llenado" unique_id=434578963]
+position = Vector2(3, -27)
+shape = SubResource("RectangleShape2D_k1rfm")
 
 [node name="violeta" type="Sprite2D" parent="." unique_id=1676124373]
 visible = false

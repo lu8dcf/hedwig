@@ -51,7 +51,12 @@ func obtener_contenido() -> Vector4i:
 	)
 	return vector_normalizado
 func obtener_ingredientes() -> Vector4i:
-	return ingredientes
+	return Vector4i(
+		1 if ingredientes.x > 0 else 0,
+		1 if ingredientes.y > 0 else 0,
+		1 if ingredientes.z > 0 else 0,
+		1 if ingredientes.w > 0 else 0
+	)
 	
 func _inicializar_sprite(sprite: Sprite2D):
 	# Hacemos que el sprite se dibuje desde su base (offset inferior)
@@ -133,7 +138,7 @@ func requerir_llenado():
 
 # deteccion de ingredientes
 func _on_zona_deteccion_body_entered(body: Node) -> void:
-	if body is RigidBody2D and body.has_method("obtener_tipo"):
+	if body is RigidBody2D and body.has_method("obtener_tipo"):#body.is_in_group("ingrediente"):
 		# 1. Congelar el cuerpo para que deje de moverse por física
 		body.freeze = true
 		body.freeze_mode = RigidBody2D.FREEZE_MODE_STATIC
@@ -148,9 +153,9 @@ func _on_zona_deteccion_body_entered(body: Node) -> void:
 		# 5. Acumular en el vector de llenado
 		var tipo = body.obtener_tipo()
 		match tipo:
-			0: llenado.x += 1
-			1: llenado.y += 1
-			2: llenado.z += 1
-			3: llenado.w += 1
+			0: ingredientes.x += 1
+			1: ingredientes.y += 1
+			2: ingredientes.z += 1
+			3: ingredientes.w += 1
 		
 		_actualizar_visuales()

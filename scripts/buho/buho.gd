@@ -30,8 +30,8 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 	if area.is_in_group("pocion"):
 		var tintes_recibidos: Vector4i = area.get_parent().obtener_contenido()
 		var ingrediente_recibidos: Vector4i = area.get_parent().obtener_ingredientes()
-		print(ingrediente_recibidos)
-		print("receta", receta_a_cumplir["ingrediente"])
+		#print(ingrediente_recibidos)
+		#print("receta", receta_a_cumplir["ingrediente"])
 		
 		if tintes_recibidos == receta_a_cumplir["tintes"]:
 			#GlobalSignal.emit_signal("tintesCorrectos")

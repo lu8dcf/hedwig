@@ -13,7 +13,7 @@ signal dispenser(tipo:int,activa:bool)  # tipo 0, 1 2 y 3 -  Activa true sale
 signal requerir_llenado()  # tipo 0,
 
 @warning_ignore("unused_signal")
-signal devuelve_llenado(Vector4i)  # tipo 0,
+signal devuelve_llenado(llenado:Vector4i,ingredientes:Vector4i)  # se envia tanto el liquido como los toppings
 
 @warning_ignore("unused_signal")
 signal iniciar_pocion()  # inicia un frasco de pocion

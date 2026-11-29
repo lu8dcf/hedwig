@@ -3,6 +3,7 @@ class_name Pocion
 
 @export var duracion: float = GlobalJuego.pocion_duracion_trayectoria #sta según tu GlobalJuego
 var llenado = Vector4i(0, 0, 0, 0)
+var ingredientes = Vector4i(0, 0, 0, 0)     # ingredientes
 
 # Referencias a los sprites (asegúrate de que los nombres coincidan en tu escena)
 @onready var sprite_rojo = $rojo
@@ -21,6 +22,7 @@ var altura_azul = 0.0
 var altura_violeta = 0.0
 
 func _ready():
+	
 	freeze = true
 	GlobalSignal.connect("requerir_llenado", requerir_llenado)
 	
@@ -103,11 +105,30 @@ func _actualizar_visuales():
 	altura_actual= altura_azul+altura_amarillo+altura_rojo+altura_violeta
 
 func requerir_llenado():
-	GlobalSignal.devuelve_llenado.emit(llenado)
+	
+	GlobalSignal.devuelve_llenado.emit(llenado,ingredientes)
 	queue_free()
 
 # deteccion de ingredientes
 func _on_zona_deteccion_body_entered(body: Node) -> void:
 	if body is RigidBody2D and body.has_method("obtener_tipo"):
-		# Obtén el tipo de ingrediente y registra la lógica
-		print("Ingrediente entró en la poción, tipo: ", body.tipo)
+		# 1. Congelar el cuerpo para que deje de moverse por física
+		body.freeze = true
+		body.freeze_mode = RigidBody2D.FREEZE_MODE_STATIC
+		body.set_deferred("collision_layer", 0)
+		body.set_deferred("collision_mask", 0)
+		body.reparent(self)
+		body.position = Vector2(0, 20)   # ajusta según tu frasco
+		body.rotation = 0
+		body.z_index = 10 
+		
+		
+		# 5. Acumular en el vector de llenado
+		var tipo = body.obtener_tipo()
+		match tipo:
+			0: llenado.x += 1
+			1: llenado.y += 1
+			2: llenado.z += 1
+			3: llenado.w += 1
+		
+		_actualizar_visuales()

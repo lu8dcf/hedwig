@@ -83,7 +83,7 @@ func _on_ingrediente_pressed(tipo: int) -> void:
 func _on_ingrediente_released(tipo: int) -> void:
 	var pos_mouse = get_global_mouse_position()
 	var ingrediente = INGREDIENTE.instantiate()
-	ingrediente.tipo_ingre = tipo
+	ingrediente.tipo = tipo
 	ingrediente.global_position = pos_mouse
 	add_child(ingrediente)
 	

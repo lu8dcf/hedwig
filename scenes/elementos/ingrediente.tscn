@@ -1,25 +1,30 @@
 [gd_scene format=3 uid="uid://dq6w7djbu20mg"]
 
 [ext_resource type="Script" uid="uid://d4e7a2cs8co1v" path="res://scripts/elementos/ingrediente.gd" id="1_ukhfo"]
-[ext_resource type="Texture2D" uid="uid://cun3dqcx34pol" path="res://assets/entorno/ingredientes.png" id="2_386tq"]
+[ext_resource type="Texture2D" uid="uid://mapmr5yrglo6" path="res://assets/entorno/Pedido_lechuza.png" id="2_ukhfo"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_k1rfm"]
-atlas = ExtResource("2_386tq")
-region = Rect2(57, 32, 91, 121)
+atlas = ExtResource("2_ukhfo")
+region = Rect2(14, 108, 58, 77)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_k1rfm"]
-radius = 16.124516
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rfjwq"]
+radius = 25.0
+height = 78.0
 
 [node name="Ingrediente" type="RigidBody2D" unique_id=94289837]
+z_index = 5
+collision_layer = 2
+collision_mask = 16
 script = ExtResource("1_ukhfo")
 
 [node name="imagen" type="TextureRect" parent="." unique_id=278232645]
+unique_name_in_owner = true
 offset_right = 40.0
 offset_bottom = 40.0
 texture = SubResource("AtlasTexture_k1rfm")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1575957995]
 light_mask = 0
-visibility_layer = 2
-position = Vector2(44, 56)
-shape = SubResource("CircleShape2D_k1rfm")
+visibility_layer = 16
+position = Vector2(29, 38)
+shape = SubResource("CapsuleShape2D_rfjwq")

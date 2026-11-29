@@ -33,13 +33,25 @@ func pedir_nueva_receta() -> void:#Dictionary:
 		if tintes_aleatorios == Vector4i(0, 0, 0, 0) or tintes_aleatorios == Vector4i(1, 1, 1, 1):
 			continue
 			
-		var ingrediente_aleatorio = 0
+		var ingrediente_aleatorio := Vector4i.ZERO
 		if usar_ingredientes:
-			#Si los ingredientes estan habilitados, eligo random
-			ingrediente_aleatorio = randi_range(0,3)#Vector3i(
-			#randi_range(0, 1),
-			#randi_range(0, 1),
-			#randi_range(0, 1))
+			ingrediente_aleatorio = Vector4i( #ingredientes random
+				randi_range(0, 1),
+				randi_range(0, 1),
+				randi_range(0, 1),
+				randi_range(0, 1)
+			)
+
+			var total_ingredientes := ( #sumo los ingredientes
+				ingrediente_aleatorio.x
+				+ ingrediente_aleatorio.y
+				+ ingrediente_aleatorio.z
+				+ ingrediente_aleatorio.w
+			)
+
+			#maximo 2 ingredientes activos 
+			if total_ingredientes > 2:
+				continue
 		
 		nueva_receta = {
 			"tintes": tintes_aleatorios,
@@ -60,3 +72,4 @@ func pedir_nueva_receta() -> void:#Dictionary:
 func seTerminoReceta() -> void:
 	recetaAnterior = recetaActual
 	recetaFuncionando = false
+	pedir_nueva_receta()

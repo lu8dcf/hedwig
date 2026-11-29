@@ -140,13 +140,13 @@ func requerir_llenado():
 func _on_zona_deteccion_body_entered(body: Node) -> void:
 	if body is RigidBody2D and body.has_method("obtener_tipo"):#body.is_in_group("ingrediente"):
 		# 1. Congelar el cuerpo para que deje de moverse por física
-		body.freeze = true
-		body.freeze_mode = RigidBody2D.FREEZE_MODE_STATIC
-		body.set_deferred("collision_layer", 0)
-		body.set_deferred("collision_mask", 0)
+		#body.freeze = true
+		#body.freeze_mode = RigidBody2D.FREEZE_MODE_STATIC
+		#body.set_deferred("collision_layer", 0)
+		#body.set_deferred("collision_mask", 0)
 		body.reparent(self)
-		body.position = Vector2(0, 20)   # ajusta según tu frasco
-		body.rotation = 0
+		#body.position = Vector2(0, 20)   # ajusta según tu frasco
+		#body.rotation = 0
 		body.z_index = 10 
 		
 		

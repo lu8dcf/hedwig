@@ -57,6 +57,7 @@ func _on_llenado_body_entered(body: Node2D) -> void:
 		
 		body.queue_free()
 		#rint(llenado)
+		GlobalSonido.sonidoLlenado(global_position)
 		_actualizar_visuales()
 
 func _actualizar_visuales():

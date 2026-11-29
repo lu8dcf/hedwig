@@ -12,9 +12,9 @@ var ingredientes = Vector4i(0, 0, 0, 0)     # ingredientes
 @onready var sprite_violeta = $violeta
 
 # Altura máxima de cada "unidad" de líquido en píxeles
-@export var altura_por_unidad: float = 0.2
+@export var altura_por_unidad: float = 0.25
 # Altura máxima real que puede llenar el frasco (ej. 100 px)
-@export var altura_maxima_frasco: float = 140
+@export var altura_maxima_frasco: float = 150
 var altura_actual=0.0
 var altura_rojo = 0.0
 var altura_amarillo = 0.0
@@ -63,7 +63,7 @@ func _inicializar_sprite(sprite: Sprite2D):
 func mover():
 	
 	var tween = create_tween()
-	tween.set_trans(Tween.TRANS_SINE)
+	tween.set_trans(Tween.TRANS_LINEAR)
 	tween.set_ease(Tween.EASE_OUT)
 	tween.tween_property(self, "global_position:x", GlobalJuego.pocion_final.x, duracion)
 	tween.tween_callback(func():
@@ -86,6 +86,10 @@ func _on_llenado_body_entered(body: Node2D) -> void:
 		_actualizar_visuales()
 
 func _actualizar_visuales():
+	if altura_actual > altura_maxima_frasco:
+		return
+	
+	
 	# 1. Actualizar el Rojo (Base)
 	altura_rojo = llenado.x * altura_por_unidad
 	sprite_rojo.visible = llenado.x > 0

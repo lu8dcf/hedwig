@@ -1,6 +1,7 @@
 extends Control
 
 const PALANCA = preload("uid://cqtlcelqkopnr")
+const INGREDIENTE = preload("uid://dq6w7djbu20mg")
 
 
 @onready var palanca_0: TouchScreenButton = %Palanca0
@@ -11,7 +12,6 @@ const PALANCA = preload("uid://cqtlcelqkopnr")
 @onready var ingrediente_1: TouchScreenButton = %Ingrediente1
 @onready var ingrediente_2: TouchScreenButton = %Ingrediente2
 @onready var ingrediente_3: TouchScreenButton = %Ingrediente3
-@onready var basura: TouchScreenButton = %Basura
 
 var dispenser_scene = preload("res://scenes/elementos/boquilla.tscn")
 var pocion_scene = preload("res://scenes/elementos/pocion.tscn")
@@ -38,10 +38,6 @@ func _ready() -> void:
 	ingrediente_3.released.connect(_on_ingrediente_released.bind(3))
 	
 	areas_palancas()
-	palanca_0
-	palanca_1
-	palanca_2
-	palanca_3
 	
 	#GlobalSignal.emit_signal("iniciar_pocion")
 	crear_pocion()
@@ -85,6 +81,12 @@ func _on_ingrediente_pressed(tipo: int) -> void:
 	GlobalSignal.agarraTopping.emit(tipo, true)
 
 func _on_ingrediente_released(tipo: int) -> void:
+	var pos_mouse = get_global_mouse_position()
+	var ingrediente = INGREDIENTE.instantiate()
+	ingrediente.tipo_ingre = tipo
+	ingrediente.global_position = pos_mouse
+	add_child(ingrediente)
+	
 	GlobalJuego.ingrediente_en_mano = -1
 	GlobalSignal.agarraTopping.emit(tipo, false)
 

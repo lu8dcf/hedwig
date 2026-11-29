@@ -101,6 +101,13 @@ func _actualizar_visuales():
 		sprite_violeta.visible = false
 	
 	altura_actual= altura_azul+altura_amarillo+altura_rojo+altura_violeta
+
 func requerir_llenado():
 	GlobalSignal.devuelve_llenado.emit(llenado)
 	queue_free()
+
+# deteccion de ingredientes
+func _on_zona_deteccion_body_entered(body: Node) -> void:
+	if body is RigidBody2D and body.has_method("obtener_tipo"):
+		# Obtén el tipo de ingrediente y registra la lógica
+		print("Ingrediente entró en la poción, tipo: ", body.tipo)

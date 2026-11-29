@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dowyndpthstdd" path="res://assets/entorno/buo_1.png" id="5_5savf"]
 [ext_resource type="LabelSettings" uid="uid://caqjosiyhbmda" path="res://assets/fuentes/label.tres" id="5_efgot"]
 [ext_resource type="Texture2D" uid="uid://oa3fjn257a7d" path="res://assets/entorno/buo_2.png" id="6_efgot"]
+[ext_resource type="Texture2D" uid="uid://bk32c1rfxm27" path="res://assets/entorno/debie.png" id="7_efgot"]
 
 [sub_resource type="Animation" id="Animation_uw3l5"]
 length = 0.001
@@ -68,6 +69,14 @@ _data = {
 &"cartel": SubResource("Animation_2vkgx")
 }
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_qimeh"]
+atlas = ExtResource("7_efgot")
+region = Rect2(1266, 372, 639, 554)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v238m"]
+atlas = ExtResource("7_efgot")
+region = Rect2(670, 349, 572, 577)
+
 [node name="PantallaPerder" type="Control" unique_id=724472755]
 layout_mode = 3
 anchors_preset = 15
@@ -116,3 +125,7 @@ texture_normal = ExtResource("5_5savf")
 texture_pressed = ExtResource("6_efgot")
 
 [node name="Debi" type="TouchScreenButton" parent="." unique_id=2084904634]
+position = Vector2(528, 536)
+scale = Vector2(-1, 1)
+texture_normal = SubResource("AtlasTexture_qimeh")
+texture_pressed = SubResource("AtlasTexture_v238m")

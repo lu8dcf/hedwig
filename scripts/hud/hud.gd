@@ -15,6 +15,13 @@ const INGREDIENTE = preload("uid://dq6w7djbu20mg")
 
 @onready var boton_empieza_pocion: TextureButton = %botonEmpiezaPocion
 
+# PUNTAJE Y VIDAS
+@onready var vida_1: TextureRect = %vida1
+@onready var vida_2: TextureRect = %vida2
+@onready var vida_3: TextureRect = %vida3
+@onready var puntaje: Label = %Puntaje
+
+
 var dispenser_scene = preload("res://scenes/elementos/boquilla.tscn")
 var pocion_scene = preload("res://scenes/elementos/pocion.tscn")
 
@@ -41,7 +48,14 @@ func _ready() -> void:
 	
 	areas_palancas()
 	GlobalSignal.connect("eliminarIngredientes",eliminarIngredientes)
-
+	# sistema e vida y puntaje
+	GlobalSignal.connect("tintesCorrectos",sumar_puntos)
+	GlobalSignal.connect("ingredientePerfectos",sumar_extra_puntos)
+	GlobalSignal.connect("tintesCorrectosIngredientesNo",restar_vida)
+	GlobalSignal.connect("mezclaIncorrecta",restar_vida)
+	
+	actualizar_vida_puntaje()
+	
 	#GlobalSignal.emit_signal("iniciar_pocion")
 	crear_pocion()
 	for i in range(4):
@@ -83,6 +97,7 @@ func _on_ingrediente_pressed(tipo: int) -> void:
 	GlobalJuego.ingrediente_en_mano = tipo
 	GlobalSignal.agarraTopping.emit(tipo, true)
 
+# AL SOLTAR EL INGREDIENTE SE GENERA
 func _on_ingrediente_released(tipo: int) -> void:
 	var pos_mouse = get_global_mouse_position()
 	var ingrediente = INGREDIENTE.instantiate()
@@ -94,16 +109,62 @@ func _on_ingrediente_released(tipo: int) -> void:
 	GlobalJuego.ingrediente_en_mano = -1
 	GlobalSignal.agarraTopping.emit(tipo, false)
 
+func eliminarIngredientes()->void:
+	get_tree().call_group("ingrediente", "queue_free")
+	await get_tree().create_timer(1).timeout
+	crear_pocion()
+	boton_empieza_pocion.visible = true
+
+# CREAR POCION
 func crear_pocion()->void:
 	var pocion = pocion_scene.instantiate()
 	add_child(pocion)
 
-
-func eliminarIngredientes()->void:
-	get_tree().call_group("ingrediente", "queue_free")
-
-
+# BOTON PARA EMPEZAR EL CAMINO DE LA POCION
 func _on_boton_empieza_pocion_pressed() -> void:
 	GlobalSignal.emit_signal("empezarPocion")
 	boton_empieza_pocion.visible = false
+	
+
+# SISTEMA DE PUNTOS DE VIDA
+func restar_vida() ->void:
+	GlobalJuego.vidas -=1
+	if GlobalJuego.vidas <=0:
+		get_tree().change_scene_to_file("res://scenes/main/pantalla_perder.tscn")
+	actualizar_vida_puntaje()
+
+
+# SISTEMA DE PUNTAJE
+func sumar_puntos()-> void:
+	GlobalJuego.puntaje +=1
+	if GlobalJuego.puntaje >=5:
+		get_tree().change_scene_to_file("res://scenes/main/pantalla_ganar.tscn")
+	actualizar_vida_puntaje()
+	
+func sumar_extra_puntos()-> void:
+	GlobalJuego.puntaje +=2
+	if GlobalJuego.puntaje >=5:
+		get_tree().change_scene_to_file("res://scenes/main/pantalla_ganar.tscn")
+	actualizar_vida_puntaje()
+
+func actualizar_vida_puntaje()->void:
+	puntaje.text = str(GlobalJuego.puntaje)
+	var vida_actual = GlobalJuego.vidas
+	match vida_actual:
+		1:
+			vida_1.visible = true
+			vida_2.visible = false
+			vida_3.visible = false
+		2:
+			vida_1.visible = true
+			vida_2.visible = true
+			vida_3.visible = false
+		3:
+			vida_1.visible = true
+			vida_2.visible = true
+			vida_3.visible = true
+		_:
+			vida_1.visible = false
+			vida_2.visible = false
+			vida_3.visible = false
 	

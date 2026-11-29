@@ -12,7 +12,7 @@ var ingredientes = Vector4i(0, 0, 0, 0)     # ingredientes
 @onready var sprite_violeta = $violeta
 
 # Altura máxima de cada "unidad" de líquido en píxeles
-@export var altura_por_unidad: float = 0.15
+@export var altura_por_unidad: float = 0.2
 # Altura máxima real que puede llenar el frasco (ej. 100 px)
 @export var altura_maxima_frasco: float = 140
 var altura_actual=0.0

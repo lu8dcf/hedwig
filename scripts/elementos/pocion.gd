@@ -12,9 +12,9 @@ var ingredientes = Vector4i(0, 0, 0, 0)     # ingredientes
 @onready var sprite_violeta = $violeta
 
 # Altura máxima de cada "unidad" de líquido en píxeles
-@export var altura_por_unidad: float = 0.2
+@export var altura_por_unidad: float = 0.25
 # Altura máxima real que puede llenar el frasco (ej. 100 px)
-@export var altura_maxima_frasco: float = 140
+@export var altura_maxima_frasco: float = 150
 var altura_actual=0.0
 var altura_rojo = 0.0
 var altura_amarillo = 0.0
@@ -22,6 +22,14 @@ var altura_azul = 0.0
 var altura_violeta = 0.0
 
 func _ready():
+	
+
+	var h = sprite_rojo.texture.get_height()
+
+	sprite_rojo.offset.y = -h
+	sprite_amarillo.offset.y = -h
+	sprite_azul.offset.y = -h
+	sprite_violeta.offset.y = -h
 	
 	freeze = true
 	#GlobalSignal.connect("requerir_llenado", requerir_llenado)
@@ -55,7 +63,7 @@ func _inicializar_sprite(sprite: Sprite2D):
 func mover():
 	
 	var tween = create_tween()
-	tween.set_trans(Tween.TRANS_SINE)
+	tween.set_trans(Tween.TRANS_LINEAR)
 	tween.set_ease(Tween.EASE_OUT)
 	tween.tween_property(self, "global_position:x", GlobalJuego.pocion_final.x, duracion)
 	tween.tween_callback(func():
@@ -80,46 +88,43 @@ func _on_llenado_body_entered(body: Node2D) -> void:
 func _actualizar_visuales():
 	if altura_actual > altura_maxima_frasco:
 		return
+	
+	
 	# 1. Actualizar el Rojo (Base)
-	
 	altura_rojo = llenado.x * altura_por_unidad
-	sprite_rojo.scale.y = altura_rojo / sprite_rojo.texture.get_height()
 	sprite_rojo.visible = llenado.x > 0
-	
+	if sprite_rojo.visible:
+		# Escalamos (como el pivote está abajo, crece hacia arriba)
+		sprite_rojo.scale.y = altura_rojo / sprite_rojo.texture.get_height()
+		# Lo anclamos en la base del frasco (posición 0)
+		sprite_rojo.position.y = 0 
+
 	# 2. Actualizar el Amarillo (Encima del rojo)
-	
 	altura_amarillo = llenado.y * altura_por_unidad
-	if llenado.y > 0:
-		sprite_amarillo.visible = true
+	sprite_amarillo.visible = llenado.y > 0
+	if sprite_amarillo.visible:
 		sprite_amarillo.scale.y = altura_amarillo / sprite_amarillo.texture.get_height()
-		# Posicionar el amarillo justo arriba del rojo
-		sprite_amarillo.position.y = -(altura_rojo*1.3)
-		
-	else:
-		sprite_amarillo.visible = false
+		# Se posiciona justo arriba del rojo (Y negativa porque en Godot arriba es -Y)
+		sprite_amarillo.position.y = -altura_rojo 
 
 	# 3. Actualizar el Azul (Encima del amarillo)
 	altura_azul = llenado.z * altura_por_unidad
-	if llenado.z > 0:
-		sprite_azul.visible = true
+	sprite_azul.visible = llenado.z > 0
+	if sprite_azul.visible:
 		sprite_azul.scale.y = altura_azul / sprite_azul.texture.get_height()
-		# Posicionar el azul justo arriba del amarillo
-		sprite_azul.position.y = -(altura_rojo *1.3 + altura_amarillo)
-	else:
-		sprite_azul.visible = false
+		# Se posiciona arriba de la suma del rojo y el amarillo
+		sprite_azul.position.y = -(altura_rojo + altura_amarillo)
 
 	# 4. Actualizar el Violeta (Tope)
 	altura_violeta = llenado.w * altura_por_unidad
-	if llenado.w > 0:
-		sprite_violeta.visible = true
+	sprite_violeta.visible = llenado.w > 0
+	if sprite_violeta.visible:
 		sprite_violeta.scale.y = altura_violeta / sprite_violeta.texture.get_height()
-		# Posicionar el violeta justo arriba del azul
-		sprite_violeta.position.y = -(altura_rojo * 1.3 + altura_amarillo + altura_azul)
-	else:
-		sprite_violeta.visible = false
-	
-	altura_actual= altura_azul+altura_amarillo+altura_rojo+altura_violeta
+		# Se posiciona arriba de todo
+		sprite_violeta.position.y = -(altura_rojo + altura_amarillo + altura_azul)
 
+	# Actualizamos la altura total para el límite
+	altura_actual = altura_rojo + altura_amarillo + altura_azul + altura_violeta
 func requerir_llenado():
 	
 	GlobalSignal.devuelve_llenado.emit(llenado,ingredientes)

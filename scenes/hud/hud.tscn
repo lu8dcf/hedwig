@@ -15,6 +15,8 @@
 [ext_resource type="PackedScene" uid="uid://dpvgthvrs7vy" path="res://scenes/buho/buho.tscn" id="13_4m1a1"]
 [ext_resource type="Texture2D" uid="uid://byx46nbsre5jq" path="res://assets/entorno/1.png" id="14_iioc1"]
 [ext_resource type="Script" uid="uid://bcbmn7ra76f3o" path="res://scenes/hud/texture_button.gd" id="15_567j1"]
+[ext_resource type="Texture2D" uid="uid://cw8c2x05xymug" path="res://assets/entorno/engranajes.png" id="16_567j1"]
+[ext_resource type="Script" uid="uid://csh511gwjk0gl" path="res://scenes/hud/engranajes.gd" id="17_nsgyl"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_n56i7"]
 load_path = "res://.godot/imported/hud_estaticos.png-591596ea32dd3004177ebd9dc4e3bece.ctex"
@@ -682,6 +684,8 @@ offset_left = 277.0
 offset_top = 554.0
 offset_right = -1480.0
 offset_bottom = -377.0
+grow_horizontal = 2
+grow_vertical = 2
 toggle_mode = true
 texture_normal = SubResource("AtlasTexture_fodb4")
 texture_pressed = SubResource("AtlasTexture_kokcj")
@@ -713,4 +717,29 @@ texture = SubResource("AtlasTexture_a2c13")
 expand_mode = 3
 stretch_mode = 5
 
+[node name="engranajes" type="TextureButton" parent="." unique_id=1087920840]
+z_index = 186
+layout_mode = 0
+offset_left = -6.99997
+offset_top = 914.0
+offset_right = 263.00003
+offset_bottom = 1167.0
+rotation = -0.5118727
+scale = Vector2(0.7401715, 0.7401715)
+texture_normal = ExtResource("16_567j1")
+
+[node name="TextureButton" type="TextureButton" parent="engranajes" unique_id=2063636477]
+z_index = -1
+layout_mode = 0
+offset_left = 78.26043
+offset_top = -230.32156
+offset_right = 578.26044
+offset_bottom = 180.67844
+rotation = 0.91476214
+texture_normal = ExtResource("10_q6mn5")
+texture_hover = ExtResource("11_8nkf1")
+script = ExtResource("17_nsgyl")
+
 [connection signal="pressed" from="botonEmpiezaPocion" to="." method="_on_boton_empieza_pocion_pressed"]
+[connection signal="pressed" from="engranajes" to="engranajes" method="_on_pressed"]
+[connection signal="pressed" from="engranajes/TextureButton" to="engranajes/TextureButton" method="_on_pressed"]

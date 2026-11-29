@@ -107,4 +107,3 @@ func _on_boton_empieza_pocion_pressed() -> void:
 	GlobalSignal.emit_signal("empezarPocion")
 	boton_empieza_pocion.visible = false
 	
-	

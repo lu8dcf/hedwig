@@ -25,7 +25,7 @@ signal recetaCompleta
 signal recetaCreada(receta: Dictionary) #que contiene la receta, receta[tintes][ingredientes]
 
 @warning_ignore("unused_signal")
-signal empezarPocion()
+signal empezarPocion() # arranca la pocion a moverse
 
 # PUNTEROS
 @warning_ignore("unused_signal")

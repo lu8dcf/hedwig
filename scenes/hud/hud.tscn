@@ -671,17 +671,22 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="play" type="TextureButton" parent="." unique_id=1210510820]
+[node name="botonEmpiezaPocion" type="TextureButton" parent="." unique_id=1210510820]
+unique_name_in_owner = true
 z_index = 23
-layout_mode = 0
-offset_left = 244.0
-offset_top = 534.0
-offset_right = 407.0
-offset_bottom = 683.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 277.0
+offset_top = 554.0
+offset_right = -1480.0
+offset_bottom = -377.0
 toggle_mode = true
 texture_normal = SubResource("AtlasTexture_fodb4")
 texture_pressed = SubResource("AtlasTexture_kokcj")
 script = ExtResource("15_567j1")
+metadata/_edit_use_anchors_ = true
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=771574720]
 layout_mode = 0
@@ -708,4 +713,4 @@ texture = SubResource("AtlasTexture_a2c13")
 expand_mode = 3
 stretch_mode = 5
 
-[connection signal="pressed" from="play" to="play" method="_on_pressed"]
+[connection signal="pressed" from="botonEmpiezaPocion" to="." method="_on_boton_empieza_pocion_pressed"]

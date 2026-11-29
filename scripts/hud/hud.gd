@@ -13,6 +13,8 @@ const INGREDIENTE = preload("uid://dq6w7djbu20mg")
 @onready var ingrediente_2: TouchScreenButton = %Ingrediente2
 @onready var ingrediente_3: TouchScreenButton = %Ingrediente3
 
+@onready var boton_empieza_pocion: TextureButton = %botonEmpiezaPocion
+
 var dispenser_scene = preload("res://scenes/elementos/boquilla.tscn")
 var pocion_scene = preload("res://scenes/elementos/pocion.tscn")
 
@@ -99,3 +101,10 @@ func crear_pocion()->void:
 
 func eliminarIngredientes()->void:
 	get_tree().call_group("ingrediente", "queue_free")
+
+
+func _on_boton_empieza_pocion_pressed() -> void:
+	GlobalSignal.emit_signal("empezarPocion")
+	boton_empieza_pocion.visible = false
+	
+	

@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://ts3e7hb2wtya"]
 
+[ext_resource type="Script" uid="uid://bevcjc2hod5t6" path="res://scripts/main/pantalla_perder.gd" id="1_6d388"]
 [ext_resource type="Texture2D" uid="uid://bpy3j534jk46y" path="res://assets/menu/pantalla_perder.png" id="1_hi1i6"]
+[ext_resource type="PackedScene" uid="uid://dum203k4djl06" path="res://scenes/main/boton_regresar.tscn" id="3_0byka"]
 
 [node name="PantallaPerder" type="Control" unique_id=724472755]
 layout_mode = 3
@@ -9,9 +11,15 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_6d388")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=631980185]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("1_hi1i6")
+
+[node name="BotonRegresar" parent="." unique_id=1699511899 instance=ExtResource("3_0byka")]
+position = Vector2(603, 475)
+
+[connection signal="pressed" from="BotonRegresar" to="." method="_on_boton_regresar_pressed"]

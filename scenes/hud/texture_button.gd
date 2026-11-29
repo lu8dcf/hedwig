@@ -46,7 +46,3 @@ func detener_animacion() -> void:
 	scale = _escala_base
 	modulate = _modulate_base
 	
-
-func _on_pressed() -> void:
-	visible = false
-	pass

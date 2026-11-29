@@ -25,4 +25,3 @@ func resetear_variables()->void:
 	ingrediente_en_mano = -1
 	pedidos_entregados = 0
 	
-	

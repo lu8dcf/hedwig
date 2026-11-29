@@ -11,11 +11,11 @@ var pocion_inicial = Vector2(170,830)
 
 # Posicion final de la Pocion
 var pocion_final = Vector2(1700,600)
-var pocion_duracion_trayectoria = 60
+var pocion_duracion_trayectoria = 10
 
 # dificultad
-var mas_dificultad:int=-20
-var menos_dificultad:int=20
+var mas_dificultad:int=-10
+var menos_dificultad:int=10
 
 # toppings
 var ingrediente_en_mano = -1

@@ -93,6 +93,7 @@ offset_bottom = 40.0
 texture = ExtResource("2_j6px3")
 
 [node name="BotonRegresar" parent="." unique_id=1699511899 instance=ExtResource("3_guh4c")]
+top_level = true
 position = Vector2(296, -551.99994)
 scale = Vector2(0.6666667, 0.6666667)
 
@@ -129,3 +130,5 @@ position = Vector2(528, 536)
 scale = Vector2(-1, 1)
 texture_normal = SubResource("AtlasTexture_xo7s6")
 texture_pressed = SubResource("AtlasTexture_2ky7c")
+
+[connection signal="pressed" from="BotonRegresar" to="." method="_on_boton_regresar_pressed"]

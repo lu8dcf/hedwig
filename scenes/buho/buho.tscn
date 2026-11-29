@@ -29,7 +29,7 @@ shape = SubResource("RectangleShape2D_h4t55")
 [node name="CuadroDeTexto" type="Sprite2D" parent="." unique_id=32148467]
 visible = false
 z_index = 15
-position = Vector2(-197, -298)
+position = Vector2(-157.91, -298)
 texture = ExtResource("3_ldmiq")
 script = ExtResource("4_2e1jx")
 

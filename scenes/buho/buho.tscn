@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bcwnifn0xmjl3" path="res://scripts/buho/buho.gd" id="1_h7vgp"]
 [ext_resource type="Texture2D" uid="uid://oa3fjn257a7d" path="res://assets/entorno/buo_2.png" id="2_5gstt"]
+[ext_resource type="Texture2D" uid="uid://ck5qb6785vjwh" path="res://assets/entorno/cuadro de texto.png" id="3_ldmiq"]
+[ext_resource type="Script" uid="uid://5t5ihsxlrvhg" path="res://scripts/buho/cuadro_de_texto.gd" id="4_2e1jx"]
+[ext_resource type="Texture2D" uid="uid://mapmr5yrglo6" path="res://assets/entorno/Pedido_lechuza.png" id="5_kcuj5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h4t55"]
 size = Vector2(269, 437)
@@ -22,6 +25,61 @@ collision_mask = 13
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1831050539]
 position = Vector2(-49.499996, 47.5)
 shape = SubResource("RectangleShape2D_h4t55")
+
+[node name="CuadroDeTexto" type="Sprite2D" parent="." unique_id=32148467]
+visible = false
+z_index = 15
+position = Vector2(-197, -298)
+texture = ExtResource("3_ldmiq")
+script = ExtResource("4_2e1jx")
+
+[node name="rojo" type="Sprite2D" parent="CuadroDeTexto" unique_id=1300331135]
+position = Vector2(-70, -70)
+texture = ExtResource("5_kcuj5")
+region_enabled = true
+region_rect = Rect2(16, 17, 52, 78)
+
+[node name="amarillo" type="Sprite2D" parent="CuadroDeTexto" unique_id=1461919810]
+position = Vector2(-36, -40)
+texture = ExtResource("5_kcuj5")
+region_enabled = true
+region_rect = Rect2(94, 8, 85, 88)
+
+[node name="azul" type="Sprite2D" parent="CuadroDeTexto" unique_id=1779267066]
+position = Vector2(39, -71)
+texture = ExtResource("5_kcuj5")
+region_enabled = true
+region_rect = Rect2(213, 10, 51, 85)
+
+[node name="violeta" type="Sprite2D" parent="CuadroDeTexto" unique_id=1450934137]
+position = Vector2(102, -38)
+texture = ExtResource("5_kcuj5")
+region_enabled = true
+region_rect = Rect2(291, 13, 59, 81)
+
+[node name="ingrediente1" type="Sprite2D" parent="CuadroDeTexto" unique_id=918128131]
+position = Vector2(-96, 33)
+texture = ExtResource("5_kcuj5")
+region_enabled = true
+region_rect = Rect2(14, 108, 58, 77)
+
+[node name="ingrediente2" type="Sprite2D" parent="CuadroDeTexto" unique_id=1144467169]
+position = Vector2(-21, 60)
+texture = ExtResource("5_kcuj5")
+region_enabled = true
+region_rect = Rect2(93, 105, 86, 91)
+
+[node name="ingrediente3" type="Sprite2D" parent="CuadroDeTexto" unique_id=556848998]
+position = Vector2(12, 38)
+texture = ExtResource("5_kcuj5")
+region_enabled = true
+region_rect = Rect2(217, 116, 41, 73)
+
+[node name="ingrediente4" type="Sprite2D" parent="CuadroDeTexto" unique_id=1336489912]
+position = Vector2(80, 52)
+texture = ExtResource("5_kcuj5")
+region_enabled = true
+region_rect = Rect2(286, 121, 62, 62)
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

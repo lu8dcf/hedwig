@@ -382,6 +382,12 @@ texture_normal = SubResource("AtlasTexture_v7mo4")
 texture_pressed = SubResource("AtlasTexture_n56i7")
 shape = SubResource("CapsuleShape2D_k1rfm")
 
+[node name="Control" type="Control" parent="ContenedorDispenser/Dispenser0/Palanca0" unique_id=22629917]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
 [node name="Dispenser1" type="TextureRect" parent="ContenedorDispenser" unique_id=1130039693]
 layout_mode = 2
 texture = SubResource("AtlasTexture_afcwt")
@@ -393,6 +399,12 @@ position = Vector2(195, 7)
 texture_normal = SubResource("AtlasTexture_v7mo4")
 texture_pressed = SubResource("AtlasTexture_n56i7")
 shape = SubResource("CapsuleShape2D_k1rfm")
+
+[node name="Control" type="Control" parent="ContenedorDispenser/Dispenser1/Palanca1" unique_id=381100201]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
 [node name="Dispenser2" type="TextureRect" parent="ContenedorDispenser" unique_id=329660118]
 layout_mode = 2
@@ -406,6 +418,12 @@ texture_normal = SubResource("AtlasTexture_v7mo4")
 texture_pressed = SubResource("AtlasTexture_n56i7")
 shape = SubResource("CapsuleShape2D_k1rfm")
 
+[node name="Control" type="Control" parent="ContenedorDispenser/Dispenser2/Palanca2" unique_id=188825431]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
 [node name="Dispenser3" type="TextureRect" parent="ContenedorDispenser" unique_id=1626094377]
 layout_mode = 2
 texture = SubResource("AtlasTexture_qam0i")
@@ -417,6 +435,12 @@ position = Vector2(181, 7)
 texture_normal = SubResource("AtlasTexture_v7mo4")
 texture_pressed = SubResource("AtlasTexture_n56i7")
 shape = SubResource("CapsuleShape2D_k1rfm")
+
+[node name="Control" type="Control" parent="ContenedorDispenser/Dispenser3/Palanca3" unique_id=513103212]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
 [node name="ContendorTopping" type="HBoxContainer" parent="." unique_id=1192197578]
 layout_mode = 1

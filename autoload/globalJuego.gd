@@ -1,6 +1,6 @@
 extends Node
 
-
+var pausa = false
 # Ubicacion de los dispenser
 var pos_dispenser = [Vector2(210,200),Vector2(385,200),Vector2(575,200),Vector2(770,200)]
 

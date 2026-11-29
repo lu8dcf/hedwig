@@ -4,11 +4,11 @@ var es_topping: bool = false
 @onready var imagen: TextureRect = %imagen
 
 func _ready() -> void:
-	GlobalSignal.connect("agarraTopping", actualizar_tipo)
 	
-
-func actualizar_tipo(tipo_ingre:int,_agarrar:bool):
-	tipo = tipo_ingre
+	if imagen.texture is AtlasTexture:
+		imagen.texture = imagen.texture.duplicate()
+	actualizar_tipo()
+func actualizar_tipo():
 	
 	var atlas: AtlasTexture = imagen.texture as AtlasTexture
 	if atlas == null:

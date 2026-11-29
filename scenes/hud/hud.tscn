@@ -7,15 +7,10 @@
 [ext_resource type="Texture2D" uid="uid://cekq5xn1tp0y1" path="res://assets/entorno/cinta completa.png" id="4_v7mo4"]
 [ext_resource type="Texture2D" uid="uid://eoeo16s7u8y5" path="res://assets/entorno/salida.png" id="5_mgtrf"]
 [ext_resource type="Texture2D" uid="uid://b4ao6fq7x157g" path="res://assets/entorno/lados.png" id="6_v7mo4"]
-
-[ext_resource type="PackedScene" uid="uid://dpvgthvrs7vy" path="res://scenes/buho/buho.tscn" id="8_mq0y1"]
-[ext_resource type="PackedScene" uid="uid://o6fcwmtpx7kc" path="res://scenes/recetario/recetario.tscn" id="9_go0ap"]
-
 [ext_resource type="Texture2D" uid="uid://c8udcnb3s01q4" path="res://assets/entorno/decoraciones.png" id="8_mq0y1"]
 [ext_resource type="Texture2D" uid="uid://mapmr5yrglo6" path="res://assets/entorno/Pedido_lechuza.png" id="9_go0ap"]
 [ext_resource type="Texture2D" uid="uid://dibcwnp3jlqbf" path="res://assets/entorno/hover_no.png" id="10_q6mn5"]
 [ext_resource type="Texture2D" uid="uid://h5xcgxij2jwe" path="res://assets/entorno/hover.png" id="11_8nkf1"]
-
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_n56i7"]
 load_path = "res://.godot/imported/hud_estaticos.png-591596ea32dd3004177ebd9dc4e3bece.ctex"
@@ -23,6 +18,10 @@ load_path = "res://.godot/imported/hud_estaticos.png-591596ea32dd3004177ebd9dc4e
 [sub_resource type="AtlasTexture" id="AtlasTexture_mq0y1"]
 atlas = SubResource("CompressedTexture2D_n56i7")
 region = Rect2(247, 0, 367, 397)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dklp6"]
+atlas = ExtResource("9_go0ap")
+region = Rect2(16, 17, 52, 78)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_v7mo4"]
 atlas = ExtResource("3_n56i7")
@@ -40,13 +39,25 @@ height = 196.69
 atlas = ExtResource("3_mgtrf")
 region = Rect2(643, 0, 314, 397)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_yog28"]
+atlas = ExtResource("9_go0ap")
+region = Rect2(94, 8, 85, 88)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_103g6"]
 atlas = ExtResource("3_mgtrf")
 region = Rect2(1018, 0, 296, 397)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_vyxmn"]
+atlas = ExtResource("9_go0ap")
+region = Rect2(213, 10, 51, 85)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_qam0i"]
 atlas = ExtResource("3_mgtrf")
 region = Rect2(1358, 0, 336, 397)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t335x"]
+atlas = ExtResource("9_go0ap")
+region = Rect2(291, 13, 59, 81)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gnnht"]
 atlas = ExtResource("3_mgtrf")
@@ -331,22 +342,6 @@ _data = {
 &"ruedas": SubResource("Animation_vyxmn")
 }
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_dklp6"]
-atlas = ExtResource("9_go0ap")
-region = Rect2(16, 17, 52, 78)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_yog28"]
-atlas = ExtResource("9_go0ap")
-region = Rect2(94, 8, 85, 88)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_vyxmn"]
-atlas = ExtResource("9_go0ap")
-region = Rect2(213, 10, 51, 85)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_t335x"]
-atlas = ExtResource("9_go0ap")
-region = Rect2(291, 13, 59, 81)
-
 [node name="Hud" type="Control" unique_id=1498682537]
 layout_mode = 3
 anchors_preset = 15
@@ -382,6 +377,10 @@ layout_mode = 2
 texture = SubResource("AtlasTexture_mq0y1")
 stretch_mode = 5
 
+[node name="Sprite2D" type="Sprite2D" parent="ContenedorDispenser/Dispenser0" unique_id=65631663]
+position = Vector2(216, 114)
+texture = SubResource("AtlasTexture_dklp6")
+
 [node name="Palanca0" type="TouchScreenButton" parent="ContenedorDispenser/Dispenser0" unique_id=958797187]
 unique_name_in_owner = true
 position = Vector2(245, 7)
@@ -399,6 +398,10 @@ offset_bottom = 40.0
 layout_mode = 2
 texture = SubResource("AtlasTexture_afcwt")
 stretch_mode = 5
+
+[node name="Sprite2D2" type="Sprite2D" parent="ContenedorDispenser/Dispenser1" unique_id=1508414136]
+position = Vector2(150, 116)
+texture = SubResource("AtlasTexture_yog28")
 
 [node name="Palanca1" type="TouchScreenButton" parent="ContenedorDispenser/Dispenser1" unique_id=242119049]
 unique_name_in_owner = true
@@ -418,6 +421,10 @@ layout_mode = 2
 texture = SubResource("AtlasTexture_103g6")
 stretch_mode = 5
 
+[node name="Sprite2D3" type="Sprite2D" parent="ContenedorDispenser/Dispenser2" unique_id=2111582375]
+position = Vector2(140, 117)
+texture = SubResource("AtlasTexture_vyxmn")
+
 [node name="Palanca2" type="TouchScreenButton" parent="ContenedorDispenser/Dispenser2" unique_id=1028382323]
 unique_name_in_owner = true
 position = Vector2(168, 7)
@@ -435,6 +442,10 @@ offset_bottom = 40.0
 layout_mode = 2
 texture = SubResource("AtlasTexture_qam0i")
 stretch_mode = 5
+
+[node name="Sprite2D4" type="Sprite2D" parent="ContenedorDispenser/Dispenser3" unique_id=156925534]
+position = Vector2(148, 118)
+texture = SubResource("AtlasTexture_t335x")
 
 [node name="Palanca3" type="TouchScreenButton" parent="ContenedorDispenser/Dispenser3" unique_id=796158991]
 unique_name_in_owner = true
@@ -471,6 +482,16 @@ unique_name_in_owner = true
 position = Vector2(151, 62)
 shape = SubResource("RectangleShape2D_6m6d0")
 
+[node name="TextureButton" type="TextureButton" parent="ContendorTopping/topping0" unique_id=1545209510]
+z_index = -1
+layout_mode = 0
+offset_left = -95.0
+offset_top = -111.0
+offset_right = 405.0
+offset_bottom = 300.0
+texture_normal = ExtResource("10_q6mn5")
+texture_hover = ExtResource("11_8nkf1")
+
 [node name="topping1" type="TextureRect" parent="ContendorTopping" unique_id=1090858756]
 layout_mode = 2
 texture = SubResource("AtlasTexture_u2s2u")
@@ -479,6 +500,16 @@ texture = SubResource("AtlasTexture_u2s2u")
 unique_name_in_owner = true
 position = Vector2(151, 62)
 shape = SubResource("RectangleShape2D_6m6d0")
+
+[node name="TextureButton" type="TextureButton" parent="ContendorTopping/topping1" unique_id=713335588]
+z_index = -1
+layout_mode = 0
+offset_left = -99.0
+offset_top = -83.0
+offset_right = 401.0
+offset_bottom = 328.0
+texture_normal = ExtResource("10_q6mn5")
+texture_hover = ExtResource("11_8nkf1")
 
 [node name="topping2" type="TextureRect" parent="ContendorTopping" unique_id=1907978802]
 layout_mode = 2
@@ -489,6 +520,16 @@ unique_name_in_owner = true
 position = Vector2(151, 62)
 shape = SubResource("RectangleShape2D_6m6d0")
 
+[node name="TextureButton" type="TextureButton" parent="ContendorTopping/topping2" unique_id=653945572]
+z_index = -1
+layout_mode = 0
+offset_left = -98.0
+offset_top = -83.0
+offset_right = 402.0
+offset_bottom = 328.0
+texture_normal = ExtResource("10_q6mn5")
+texture_hover = ExtResource("11_8nkf1")
+
 [node name="topping3" type="TextureRect" parent="ContendorTopping" unique_id=1948091338]
 layout_mode = 2
 texture = SubResource("AtlasTexture_1slcw")
@@ -498,12 +539,27 @@ unique_name_in_owner = true
 position = Vector2(151, 62)
 shape = SubResource("RectangleShape2D_6m6d0")
 
+[node name="TextureButton" type="TextureButton" parent="ContendorTopping/topping3" unique_id=114248770]
+z_index = -1
+layout_mode = 0
+offset_left = -98.0
+offset_top = -105.0
+offset_right = 402.0
+offset_bottom = 306.0
+texture_normal = ExtResource("10_q6mn5")
+texture_hover = ExtResource("11_8nkf1")
+
 [node name="Cinta" type="AnimatedSprite2D" parent="." unique_id=1649303779]
 position = Vector2(960, 890)
 sprite_frames = SubResource("SpriteFrames_k1rfm")
 animation = &"animacion"
 autoplay = "animacion"
 frame_progress = 0.6770887
+
+[node name="ParteAbajoCinta" type="Sprite2D" parent="." unique_id=1937351956]
+z_index = -1
+position = Vector2(988, 871)
+texture = ExtResource("8_mq0y1")
 
 [node name="RuedaIzq" type="TextureRect" parent="." unique_id=853479253]
 layout_mode = 1
@@ -549,77 +605,7 @@ position = Vector2(977.0001, 515)
 scale = Vector2(1.138889, 1.1388888)
 texture = ExtResource("6_v7mo4")
 
-
-[node name="buho" parent="." unique_id=1139932608 instance=ExtResource("8_mq0y1")]
-position = Vector2(1801, 603)
-
-[node name="Recetario" parent="." unique_id=1438467247 instance=ExtResource("9_go0ap")]
-position = Vector2(1884, 556)
-
-[node name="Salida2" type="Sprite2D" parent="." unique_id=1937351956]
-z_index = -1
-position = Vector2(988, 871)
-texture = ExtResource("8_mq0y1")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=65631663]
-position = Vector2(414, 114)
-texture = SubResource("AtlasTexture_dklp6")
-
-[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1508414136]
-position = Vector2(785, 116)
-texture = SubResource("AtlasTexture_yog28")
-
-[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=2111582375]
-position = Vector2(1159, 117)
-texture = SubResource("AtlasTexture_vyxmn")
-
-[node name="Sprite2D4" type="Sprite2D" parent="." unique_id=156925534]
-position = Vector2(1533, 118)
-
-texture = SubResource("AtlasTexture_t335x")
-
-texture = SubResource("AtlasTexture_t335x")
-
 [node name="Control" type="Control" parent="." unique_id=648457995]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
-
-[node name="TextureButton" type="TextureButton" parent="Control" unique_id=114248770]
-z_index = -1
-layout_mode = 0
-offset_left = 1268.0
-offset_top = 744.0
-offset_right = 1768.0
-offset_bottom = 1155.0
-texture_normal = ExtResource("10_q6mn5")
-texture_hover = ExtResource("11_8nkf1")
-
-[node name="TextureButton" type="TextureButton" parent="Control/TextureButton" unique_id=653945572]
-z_index = -1
-layout_mode = 0
-offset_left = -370.0
-offset_top = 22.0
-offset_right = 130.0
-offset_bottom = 433.0
-texture_normal = ExtResource("10_q6mn5")
-texture_hover = ExtResource("11_8nkf1")
-
-[node name="TextureButton" type="TextureButton" parent="Control/TextureButton/TextureButton" unique_id=713335588]
-z_index = -1
-layout_mode = 0
-offset_left = -370.0
-offset_right = 130.0
-offset_bottom = 411.0
-texture_normal = ExtResource("10_q6mn5")
-texture_hover = ExtResource("11_8nkf1")
-
-[node name="TextureButton" type="TextureButton" parent="Control/TextureButton/TextureButton/TextureButton" unique_id=1545209510]
-z_index = -1
-layout_mode = 0
-offset_left = -370.0
-offset_top = -28.0
-offset_right = 130.0
-offset_bottom = 383.0
-texture_normal = ExtResource("10_q6mn5")
-texture_hover = ExtResource("11_8nkf1")

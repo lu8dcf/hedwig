@@ -2,9 +2,14 @@
 
 [ext_resource type="Script" uid="uid://bcwnifn0xmjl3" path="res://scripts/buho/buho.gd" id="1_h7vgp"]
 [ext_resource type="Texture2D" uid="uid://oa3fjn257a7d" path="res://assets/entorno/buo_2.png" id="2_5gstt"]
+[ext_resource type="Texture2D" uid="uid://bk32c1rfxm27" path="res://assets/entorno/debie.png" id="3_2e1jx"]
 [ext_resource type="Texture2D" uid="uid://ck5qb6785vjwh" path="res://assets/entorno/cuadro de texto.png" id="3_ldmiq"]
 [ext_resource type="Script" uid="uid://5t5ihsxlrvhg" path="res://scripts/buho/cuadro_de_texto.gd" id="4_2e1jx"]
 [ext_resource type="Texture2D" uid="uid://mapmr5yrglo6" path="res://assets/entorno/Pedido_lechuza.png" id="5_kcuj5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fodb4"]
+atlas = ExtResource("3_2e1jx")
+region = Rect2(670, 349, 572, 577)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h4t55"]
 size = Vector2(269, 437)
@@ -15,6 +20,10 @@ script = ExtResource("1_h7vgp")
 
 [node name="Buo2" type="Sprite2D" parent="." unique_id=337702507]
 texture = ExtResource("2_5gstt")
+
+[node name="Buo3" type="Sprite2D" parent="." unique_id=1978513823]
+position = Vector2(105, 11)
+texture = SubResource("AtlasTexture_fodb4")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=2075270730]
 position = Vector2(69.04, 0)
@@ -27,9 +36,8 @@ position = Vector2(-49.499996, 47.5)
 shape = SubResource("RectangleShape2D_h4t55")
 
 [node name="CuadroDeTexto" type="Sprite2D" parent="." unique_id=32148467]
-visible = false
 z_index = 15
-position = Vector2(-157.91, -298)
+position = Vector2(-50, -369)
 texture = ExtResource("3_ldmiq")
 script = ExtResource("4_2e1jx")
 

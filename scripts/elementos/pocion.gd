@@ -144,7 +144,7 @@ func _on_zona_deteccion_body_entered(body: Node) -> void:
 		#body.freeze_mode = RigidBody2D.FREEZE_MODE_STATIC
 		#body.set_deferred("collision_layer", 0)
 		#body.set_deferred("collision_mask", 0)
-		body.reparent(self)
+		body.call_deferred("reparent", self)
 		#body.position = Vector2(0, 20)   # ajusta según tu frasco
 		#body.rotation = 0
 		body.z_index = 10 
@@ -158,4 +158,5 @@ func _on_zona_deteccion_body_entered(body: Node) -> void:
 			2: ingredientes.z += 1
 			3: ingredientes.w += 1
 		
+	
 		_actualizar_visuales()

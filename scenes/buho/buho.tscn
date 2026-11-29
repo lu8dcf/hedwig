@@ -310,29 +310,29 @@ texture = ExtResource("5_kcuj5")
 region_enabled = true
 region_rect = Rect2(291, 13, 59, 81)
 
-[node name="ingrediente1" type="Sprite2D" parent="CuadroDeTexto" unique_id=918128131]
+[node name="ingrediente0" type="Sprite2D" parent="CuadroDeTexto" unique_id=918128131]
 position = Vector2(-96, 33)
-texture = ExtResource("5_kcuj5")
-region_enabled = true
-region_rect = Rect2(14, 108, 58, 77)
-
-[node name="ingrediente2" type="Sprite2D" parent="CuadroDeTexto" unique_id=1144467169]
-position = Vector2(-21, 60)
 texture = ExtResource("5_kcuj5")
 region_enabled = true
 region_rect = Rect2(93, 105, 86, 91)
 
-[node name="ingrediente3" type="Sprite2D" parent="CuadroDeTexto" unique_id=556848998]
-position = Vector2(12, 38)
+[node name="ingrediente1" type="Sprite2D" parent="CuadroDeTexto" unique_id=1144467169]
+position = Vector2(-21, 60)
 texture = ExtResource("5_kcuj5")
 region_enabled = true
 region_rect = Rect2(217, 116, 41, 73)
 
-[node name="ingrediente4" type="Sprite2D" parent="CuadroDeTexto" unique_id=1336489912]
-position = Vector2(80, 52)
+[node name="ingrediente2" type="Sprite2D" parent="CuadroDeTexto" unique_id=556848998]
+position = Vector2(19.904999, 23)
 texture = ExtResource("5_kcuj5")
 region_enabled = true
 region_rect = Rect2(286, 121, 62, 62)
+
+[node name="ingrediente3" type="Sprite2D" parent="CuadroDeTexto" unique_id=1336489912]
+position = Vector2(80, 52)
+texture = ExtResource("5_kcuj5")
+region_enabled = true
+region_rect = Rect2(14, 108, 58, 77)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=484625789]
 libraries/ = SubResource("AnimationLibrary_rmwux")

@@ -26,6 +26,7 @@ var dispenser_scene = preload("res://scenes/elementos/boquilla.tscn")
 var pocion_scene = preload("res://scenes/elementos/pocion.tscn")
 
 func _ready() -> void:
+	
 	# Señales palancas: dispenser(tipo, activa)
 	palanca_0.pressed.connect(_on_palanca_pressed.bind(0))
 	palanca_0.released.connect(_on_palanca_released.bind(0))
@@ -149,7 +150,7 @@ func sumar_extra_puntos()-> void:
 	GlobalJuego.puntaje +=2
 	if GlobalJuego.puntaje >=5:
 		await get_tree().create_timer(1).timeout
-		get_tree().change_scene_to_file("res://scenes/main/pantalla_ganar.tscn")
+		get_tree().change_scene_to_file("res://scenes/main/pantalla_perder.tscn")
 	actualizar_vida_puntaje()
 	GlobalJuego.aumentar_disminuir_dificultad(GlobalJuego.mas_dificultad)
 

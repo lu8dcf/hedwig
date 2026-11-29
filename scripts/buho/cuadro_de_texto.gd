@@ -18,11 +18,14 @@ var _tiempo := 0.0
 ]
 
 @onready var _ingredientes: Array[Sprite2D] = [
+	$ingrediente0,
 	$ingrediente1,
 	$ingrediente2,
 	$ingrediente3,
-	$ingrediente4,
-]
+]#1_raiz
+#2_chispa
+#3_ojo
+#4_tentaculo
 
 
 func _ready() -> void:
@@ -79,7 +82,7 @@ func mostrar_globo(runas_mask: Vector4i, ingredientes_mask: Vector4i) -> void:
 		
 func _animar_resultado(color: Color) -> void:
 	var tween := create_tween()
-	tween.tween_property(self, "self_modulate", color, 0.15)
+	tween.tween_property(self, "self_modulate", color, 0.3)
 	tween.tween_property(self, "self_modulate", Color.WHITE, 0.15)
 	await tween.finished
 	ocultarTodo()

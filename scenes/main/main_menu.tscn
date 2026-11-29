@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://bokcml6j4ng42" path="res://scenes/main/boton_salir.gd" id="5_nm0l4"]
 [ext_resource type="Script" uid="uid://bqifl40q4ewbu" path="res://scenes/main/texture_button.gd" id="6_75pso"]
 [ext_resource type="Script" uid="uid://dm5knts8cy4e" path="res://scenes/main/boton_jugar.gd" id="6_bxtry"]
+[ext_resource type="PackedScene" uid="uid://dsk3smyehhp06" path="res://scenes/hud/cursor.tscn" id="10_cnht7"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_dklp6"]
 line_spacing = 11.66
@@ -119,3 +120,5 @@ texture_normal = SubResource("AtlasTexture_dklp6")
 texture_pressed = SubResource("AtlasTexture_1m2kl")
 texture_hover = SubResource("AtlasTexture_0minr")
 script = ExtResource("6_bxtry")
+
+[node name="Cursor" parent="." unique_id=1383709169 instance=ExtResource("10_cnht7")]

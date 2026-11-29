@@ -8,10 +8,15 @@ var recetaAnterior: Dictionary = {}
 
 func _ready() -> void:
 	GlobalSignal.connect("recetaCompleta", seTerminoReceta)
-
-func pedir_nueva_receta() -> Dictionary:
+	await get_tree().process_frame
+	pedir_nueva_receta() #creo una receta desde el inciio
+	
+	
+func pedir_nueva_receta() -> void:#Dictionary:
 	if recetaFuncionando:
-		return recetaActual
+		#return recetaActual
+		GlobalSignal.emit_signal("recetaCreada", recetaActual)
+		return
 		
 	var nueva_receta: Dictionary
 	
@@ -49,8 +54,9 @@ func pedir_nueva_receta() -> Dictionary:
 	recetaFuncionando = true
 	
 	#print("Nueva receta -> Tintes: ", recetaActual["tintes"], " | Ingrediente: ", recetaActual["ingrediente"])
-	return recetaActual
-
+	#return recetaActual
+	GlobalSignal.emit_signal("recetaCreada", recetaActual)
+	
 func seTerminoReceta() -> void:
 	recetaAnterior = recetaActual
 	recetaFuncionando = false

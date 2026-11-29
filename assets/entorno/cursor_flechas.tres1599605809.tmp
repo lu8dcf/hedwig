@@ -1,0 +1,37 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://bekyy6vw0qlao"]
+
+[ext_resource type="Texture2D" uid="uid://qfjj7qkiik1q" path="res://assets/entorno/manos.png" id="1_h7fno"]
+
+[sub_resource type="GDScript" id="GDScript_0bx4p"]
+script/source = "
+# Arrastra aquí tus recursos AtlasTexture (.tres) desde el Inspector
+@export var cursor_normal: AtlasTexture
+@export var cursor_presionado: AtlasTexture
+@export var cursor_hover: AtlasTexture
+@export var cursor_agarrando_nada: AtlasTexture
+@export var cursor_agarrando_topping0: AtlasTexture
+@export var cursor_agarrando_topping1: AtlasTexture
+@export var cursor_agarrando_topping2: AtlasTexture
+@export var cursor_agarrando_topping3: AtlasTexture
+
+func _ready() -> void:
+	conectar_señales()
+	# Cambia el cursor predeterminado (flecha) con hotspot en (0, 0)
+	Input.set_custom_mouse_cursor(cursor_normal, Input.CURSOR_ARROW, Vector2(0, 0))
+	
+	# Opcional: asigna también el cursor cuando pasas sobre botones de UI
+	Input.set_custom_mouse_cursor(cursor_presionado, Input.CURSOR_POINTING_HAND, Vector2(8, 0))
+	
+
+func conectar_señales() ->void:
+	GlobalSignal.connect(\"agarraTopping0\", mouse_agarrar0)
+
+func mouse_agarrar0():
+	Input.set_custom_mouse_cursor(cursor_agarrando_topping0, Input.CURSOR_DRAG, Vector2(8, 0))
+	
+"
+
+[resource]
+atlas = ExtResource("1_h7fno")
+region = Rect2(709, 714, 101, 127)
+script = SubResource("GDScript_0bx4p")

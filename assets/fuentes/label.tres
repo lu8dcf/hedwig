@@ -1,0 +1,7 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://caqjosiyhbmda"]
+
+[ext_resource type="FontFile" uid="uid://bny4vxvxu861x" path="res://assets/fuentes/Citadel of Blackrose.ttf" id="1_msa1y"]
+
+[resource]
+font = ExtResource("1_msa1y")
+font_size = 90

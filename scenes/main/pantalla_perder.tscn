@@ -1,8 +1,72 @@
 [gd_scene format=3 uid="uid://ts3e7hb2wtya"]
 
 [ext_resource type="Script" uid="uid://bevcjc2hod5t6" path="res://scripts/main/pantalla_perder.gd" id="1_6d388"]
-[ext_resource type="Texture2D" uid="uid://bpy3j534jk46y" path="res://assets/menu/pantalla_perder.png" id="1_hi1i6"]
+[ext_resource type="Texture2D" uid="uid://c1164wq76qu3f" path="res://assets/entorno/oscurecimiento.png" id="2_up5v6"]
 [ext_resource type="PackedScene" uid="uid://dum203k4djl06" path="res://scenes/main/boton_regresar.tscn" id="3_0byka"]
+[ext_resource type="Texture2D" uid="uid://dowyndpthstdd" path="res://assets/entorno/buo_1.png" id="5_5savf"]
+[ext_resource type="LabelSettings" uid="uid://caqjosiyhbmda" path="res://assets/fuentes/label.tres" id="5_efgot"]
+[ext_resource type="Texture2D" uid="uid://oa3fjn257a7d" path="res://assets/entorno/buo_2.png" id="6_efgot"]
+
+[sub_resource type="Animation" id="Animation_uw3l5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BotonRegresar:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(296, -551.99994)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TextoRegresar:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(680, -216)]
+}
+
+[sub_resource type="Animation" id="Animation_2vkgx"]
+resource_name = "cartel"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BotonRegresar:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.73333335, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(296, -551.99994), Vector2(296, -322.25998), Vector2(296, -5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TextoRegresar:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(680, -216), Vector2(688.00006, 343.99994)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wks88"]
+_data = {
+&"RESET": SubResource("Animation_uw3l5"),
+&"cartel": SubResource("Animation_2vkgx")
+}
 
 [node name="PantallaPerder" type="Control" unique_id=724472755]
 layout_mode = 3
@@ -13,13 +77,42 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_6d388")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=631980185]
+[node name="fondo" type="TextureRect" parent="." unique_id=1455661909]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
-texture = ExtResource("1_hi1i6")
+texture = ExtResource("2_up5v6")
 
 [node name="BotonRegresar" parent="." unique_id=1699511899 instance=ExtResource("3_0byka")]
-position = Vector2(603, 475)
+position = Vector2(296, -551.99994)
+scale = Vector2(0.6666667, 0.6666667)
 
-[connection signal="pressed" from="BotonRegresar" to="." method="_on_boton_regresar_pressed"]
+[node name="TextoInfo" type="Label" parent="." unique_id=577763299]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.004
+anchor_top = 0.007
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 400.32
+offset_top = 656.44
+offset_right = -392.0
+offset_bottom = -231.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "¡Ganaste! Pociones entregadas correctamente"
+label_settings = ExtResource("5_efgot")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1856513092]
+libraries/ = SubResource("AnimationLibrary_wks88")
+autoplay = &"cartel"
+
+[node name="Buho" type="TouchScreenButton" parent="." unique_id=2008216446]
+position = Vector2(1368, 483)
+texture_normal = ExtResource("5_5savf")
+texture_pressed = ExtResource("6_efgot")
+
+[node name="Debi" type="TouchScreenButton" parent="." unique_id=2084904634]

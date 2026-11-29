@@ -17,7 +17,7 @@
 [ext_resource type="Script" uid="uid://bcbmn7ra76f3o" path="res://scenes/hud/texture_button.gd" id="15_567j1"]
 [ext_resource type="Texture2D" uid="uid://cw8c2x05xymug" path="res://assets/entorno/engranajes.png" id="16_567j1"]
 [ext_resource type="Texture2D" uid="uid://ylavmwtcuwym" path="res://assets/botellas/botellas_1.png" id="16_nsgyl"]
-[ext_resource type="FontFile" uid="uid://bny4vxvxu861x" path="res://assets/fuentes/Citadel of Blackrose.ttf" id="17_jjjd2"]
+[ext_resource type="LabelSettings" uid="uid://caqjosiyhbmda" path="res://assets/fuentes/label.tres" id="17_8vblv"]
 [ext_resource type="Script" uid="uid://t5l54wvh2sa7" path="res://scenes/hud/engranaje.gd" id="19_8vblv"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_n56i7"]
@@ -394,10 +394,6 @@ region = Rect2(182, 34, 93, 86)
 atlas = ExtResource("14_iioc1")
 region = Rect2(311, 34, 93, 86)
 
-[sub_resource type="LabelSettings" id="LabelSettings_k1rfm"]
-font = ExtResource("17_jjjd2")
-font_size = 60
-
 [node name="Hud" type="Control" unique_id=1498682537]
 layout_mode = 3
 anchors_preset = 15
@@ -743,7 +739,7 @@ expand_mode = 3
 unique_name_in_owner = true
 layout_mode = 2
 text = "0"
-label_settings = SubResource("LabelSettings_k1rfm")
+label_settings = ExtResource("17_8vblv")
 
 [node name="pausa" type="TextureButton" parent="." unique_id=270530784]
 layout_mode = 0

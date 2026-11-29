@@ -1,8 +1,26 @@
 [gd_scene format=3 uid="uid://dum203k4djl06"]
 
-[ext_resource type="Texture2D" uid="uid://dowyndpthstdd" path="res://assets/entorno/buo_1.png" id="1_rdo2x"]
-[ext_resource type="Texture2D" uid="uid://oa3fjn257a7d" path="res://assets/entorno/buo_2.png" id="2_fynm4"]
+[ext_resource type="Texture2D" uid="uid://dgvu1aulliqyp" path="res://assets/entorno/cartel.png" id="1_nd4j6"]
+[ext_resource type="LabelSettings" uid="uid://caqjosiyhbmda" path="res://assets/fuentes/label.tres" id="2_rdo2x"]
 
 [node name="BotonRegresar" type="TouchScreenButton" unique_id=1699511899]
-texture_normal = ExtResource("1_rdo2x")
-texture_pressed = ExtResource("2_fynm4")
+texture_normal = ExtResource("1_nd4j6")
+
+[node name="TextoRegresar" type="Label" parent="." unique_id=854241815]
+anchors_preset = -1
+anchor_left = 0.004
+anchor_top = 0.007
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 680.32007
+offset_top = 528.43994
+offset_right = -764.1804
+offset_bottom = -392.04303
+grow_horizontal = 2
+grow_vertical = 0
+rotation = -0.17987859
+text = "Regresar"
+label_settings = ExtResource("2_rdo2x")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2

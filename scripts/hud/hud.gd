@@ -132,6 +132,7 @@ func restar_vida() ->void:
 	if GlobalJuego.vidas <=0:
 		get_tree().change_scene_to_file("res://scenes/main/pantalla_perder.tscn")
 	actualizar_vida_puntaje()
+	GlobalJuego.aumentar_disminuir_dificultad(GlobalJuego.menos_dificultad)
 
 
 # SISTEMA DE PUNTAJE
@@ -140,12 +141,14 @@ func sumar_puntos()-> void:
 	if GlobalJuego.puntaje >=5:
 		get_tree().change_scene_to_file("res://scenes/main/pantalla_ganar.tscn")
 	actualizar_vida_puntaje()
+	GlobalJuego.aumentar_disminuir_dificultad(GlobalJuego.mas_dificultad)
 	
 func sumar_extra_puntos()-> void:
 	GlobalJuego.puntaje +=2
 	if GlobalJuego.puntaje >=5:
 		get_tree().change_scene_to_file("res://scenes/main/pantalla_ganar.tscn")
 	actualizar_vida_puntaje()
+	GlobalJuego.aumentar_disminuir_dificultad(GlobalJuego.mas_dificultad)
 
 func actualizar_vida_puntaje()->void:
 	puntaje.text = str(GlobalJuego.puntaje)

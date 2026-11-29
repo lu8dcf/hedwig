@@ -13,6 +13,10 @@ var pocion_inicial = Vector2(170,830)
 var pocion_final = Vector2(1700,600)
 var pocion_duracion_trayectoria = 60
 
+# dificultad
+var mas_dificultad:int=-20
+var menos_dificultad:int=20
+
 # toppings
 var ingrediente_en_mano = -1
 
@@ -24,5 +28,8 @@ func resetear_variables()->void:
 	vidas = 3
 	ingrediente_en_mano = -1
 	puntaje = 0
+
+func aumentar_disminuir_dificultad(valor:int):
+	pocion_duracion_trayectoria +=valor
 	
 	

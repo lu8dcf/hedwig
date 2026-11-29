@@ -1,7 +1,6 @@
 extends Control
 
 
-	
 
 func _on_boton_regresar_pressed() -> void:
 	await get_tree().create_timer(0.5).timeout

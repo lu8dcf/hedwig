@@ -15,17 +15,29 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and GlobalJuego.ingrediente_en_mano == -1:
 		if event.pressed:
 			Input.set_custom_mouse_cursor(cursor_presionado, Input.CURSOR_ARROW, Vector2(8, 0))
 		else:
-			Input.set_custom_mouse_cursor(cursor_normal, Input.CURSOR_ARROW, Vector2(0, 0))
-		
+			Input.set_custom_mouse_cursor(cursor_normal, Input.CURSOR_ARROW, Vector2(8, 0))
+
 func conectar_senales() -> void:
 	GlobalSignal.agarraTopping.connect(mouse_agarrar)
+	GlobalSignal.dispenser.connect(mouse_palanca)
+
+func mouse_palanca(_tipo:int,agarra:bool = true) -> void:
+	if !agarra:
+		Input.set_custom_mouse_cursor(cursor_normal, Input.CURSOR_ARROW, Vector2(0, 0))
+		return
+	else:
+		Input.set_custom_mouse_cursor(cursor_agarrando_nada, Input.CURSOR_ARROW, Vector2(0, 0))
 
 func mouse_agarrar(tipo:int,agarra:bool = true) -> void:
+	if !agarra:
+		Input.set_custom_mouse_cursor(cursor_normal, Input.CURSOR_ARROW, Vector2(0, 0))
+		return
 	match tipo:
+		
 		0:
 			Input.set_custom_mouse_cursor(cursor_agarrando_topping0, Input.CURSOR_ARROW, Vector2(8, 0))
 		1:

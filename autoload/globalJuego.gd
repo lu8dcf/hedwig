@@ -11,4 +11,7 @@ var pocion_inicial = Vector2(170,830)
 
 # Posicion final de la Pocion
 var pocion_final = Vector2(1700,600)
-var pocion_duracion_trayectoria = 20
+var pocion_duracion_trayectoria = 60
+
+# hud
+var ingrediente_en_mano :int = -1 # -1 nada, 0,1,2,3 ingredientes

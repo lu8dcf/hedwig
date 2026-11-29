@@ -8,6 +8,7 @@ extends Control
 @onready var ingrediente_1: TouchScreenButton = %Ingrediente1
 @onready var ingrediente_2: TouchScreenButton = %Ingrediente2
 @onready var ingrediente_3: TouchScreenButton = %Ingrediente3
+@onready var basura: TouchScreenButton = %Basura
 
 var dispenser_scene = preload("res://scenes/elementos/boquilla.tscn")
 var pocion_scene = preload("res://scenes/elementos/pocion.tscn")
@@ -48,9 +49,11 @@ func _on_palanca_released(tipo: int) -> void:
 	GlobalSignal.dispenser.emit(tipo, false)
 
 func _on_ingrediente_pressed(tipo: int) -> void:
+	GlobalJuego.ingrediente_en_mano = tipo
 	GlobalSignal.agarraTopping.emit(tipo, true)
 
 func _on_ingrediente_released(tipo: int) -> void:
+	GlobalJuego.ingrediente_en_mano = -1
 	GlobalSignal.agarraTopping.emit(tipo, false)
 
 func crear_pocion()->void:

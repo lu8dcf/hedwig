@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dq6w7djbu20mg"]
+
+[ext_resource type="Script" uid="uid://d4e7a2cs8co1v" path="res://scripts/elementos/ingrediente.gd" id="1_ukhfo"]
+[ext_resource type="Texture2D" uid="uid://cun3dqcx34pol" path="res://assets/entorno/ingredientes.png" id="2_386tq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k1rfm"]
+atlas = ExtResource("2_386tq")
+region = Rect2(57, 32, 91, 121)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_k1rfm"]
+radius = 16.124516
+
+[node name="Ingrediente" type="RigidBody2D" unique_id=94289837]
+script = ExtResource("1_ukhfo")
+
+[node name="imagen" type="TextureRect" parent="." unique_id=278232645]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = SubResource("AtlasTexture_k1rfm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1575957995]
+light_mask = 0
+visibility_layer = 2
+position = Vector2(44, 56)
+shape = SubResource("CircleShape2D_k1rfm")

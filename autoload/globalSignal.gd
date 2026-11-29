@@ -24,6 +24,7 @@ signal recetaCompleta
 @warning_ignore("unused_signal")
 signal recetaCreada(receta: Dictionary) #que contiene la receta, receta[tintes][ingredientes]
 
+
 # PUNTEROS
 @warning_ignore("unused_signal")
 signal agarraTopping(tipo:int,en_mano:bool) # el tipo es del 0 al 3 si es true lo tiene en la mano, si es falso es que lo dejó

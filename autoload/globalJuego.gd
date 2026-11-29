@@ -11,7 +11,7 @@ var pocion_inicial = Vector2(170,830)
 
 # Posicion final de la Pocion
 var pocion_final = Vector2(1700,600)
-var pocion_duracion_trayectoria = 10
+var pocion_duracion_trayectoria = 50
 
 # dificultad
 var mas_dificultad:int=-10

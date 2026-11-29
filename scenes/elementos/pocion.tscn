@@ -100,7 +100,7 @@ offset = Vector2(0, -17.5)
 region_rect = Rect2(1, 3, 183, 229)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1392803742]
-z_index = 1
+z_index = -2
 position = Vector2(0, -120)
 texture = ExtResource("4_chm6o")
 region_rect = Rect2(692, 36, 191, 236)

@@ -60,7 +60,7 @@ collision_layer = 4
 collision_mask = 50
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="llenado" unique_id=434578963]
-position = Vector2(3, -27)
+position = Vector2(3, -34)
 shape = SubResource("RectangleShape2D_k1rfm")
 
 [node name="violeta" type="Sprite2D" parent="." unique_id=1676124373]
@@ -100,12 +100,13 @@ offset = Vector2(0, -17.5)
 region_rect = Rect2(1, 3, 183, 229)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1392803742]
+z_index = 1
 position = Vector2(0, -120)
 texture = ExtResource("4_chm6o")
 region_rect = Rect2(692, 36, 191, 236)
 
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=177812909]
-z_index = 2
+z_index = 10
 position = Vector2(0, -121)
 texture = ExtResource("7_chm6o")
 region_rect = Rect2(692, 36, 191, 236)

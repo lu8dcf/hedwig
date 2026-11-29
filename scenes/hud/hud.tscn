@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://b725xolkw21hk" path="res://scripts/hud/hud.gd" id="1_48c2t"]
 [ext_resource type="Texture2D" uid="uid://wa1u0vl18px5" path="res://assets/entorno/fondo.png" id="2_0bx4p"]
 [ext_resource type="Texture2D" uid="uid://cirmyn2j4cdvw" path="res://assets/entorno/hud_estaticos.png" id="3_mgtrf"]
-[ext_resource type="Texture2D" uid="uid://qfjj7qkiik1q" path="res://assets/entorno/manos.png" id="3_n56i7"]
+[ext_resource type="Texture2D" uid="uid://cqtlcelqkopnr" path="res://assets/entorno/palanca.png" id="4_8nkf1"]
 [ext_resource type="Texture2D" uid="uid://cekq5xn1tp0y1" path="res://assets/entorno/cinta completa.png" id="4_v7mo4"]
 [ext_resource type="Texture2D" uid="uid://eoeo16s7u8y5" path="res://assets/entorno/salida.png" id="5_mgtrf"]
 [ext_resource type="Texture2D" uid="uid://b4ao6fq7x157g" path="res://assets/entorno/lados.png" id="6_v7mo4"]
@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://mapmr5yrglo6" path="res://assets/entorno/Pedido_lechuza.png" id="9_go0ap"]
 [ext_resource type="Texture2D" uid="uid://dibcwnp3jlqbf" path="res://assets/entorno/hover_no.png" id="10_q6mn5"]
 [ext_resource type="Texture2D" uid="uid://h5xcgxij2jwe" path="res://assets/entorno/hover.png" id="11_8nkf1"]
+[ext_resource type="Texture2D" uid="uid://dsskfvmq6tu8k" path="res://assets/menu/pluma.png" id="12_8nkf1"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_n56i7"]
 load_path = "res://.godot/imported/hud_estaticos.png-591596ea32dd3004177ebd9dc4e3bece.ctex"
@@ -23,13 +24,13 @@ region = Rect2(247, 0, 367, 397)
 atlas = ExtResource("9_go0ap")
 region = Rect2(16, 17, 52, 78)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_v7mo4"]
-atlas = ExtResource("3_n56i7")
-region = Rect2(911, 144, 64, 201)
+[sub_resource type="AtlasTexture" id="AtlasTexture_rrdev"]
+atlas = ExtResource("4_8nkf1")
+region = Rect2(105, 24, 65, 160)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_n56i7"]
-atlas = ExtResource("3_n56i7")
-region = Rect2(1017, 185, 65, 207)
+[sub_resource type="AtlasTexture" id="AtlasTexture_2h4gs"]
+atlas = ExtResource("4_8nkf1")
+region = Rect2(192, 25, 65, 160)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_k1rfm"]
 radius = 30.9
@@ -43,6 +44,14 @@ region = Rect2(643, 0, 314, 397)
 atlas = ExtResource("9_go0ap")
 region = Rect2(94, 8, 85, 88)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_o428i"]
+atlas = ExtResource("4_8nkf1")
+region = Rect2(105, 24, 65, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_voexc"]
+atlas = ExtResource("4_8nkf1")
+region = Rect2(192, 25, 65, 160)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_103g6"]
 atlas = ExtResource("3_mgtrf")
 region = Rect2(1018, 0, 296, 397)
@@ -50,6 +59,14 @@ region = Rect2(1018, 0, 296, 397)
 [sub_resource type="AtlasTexture" id="AtlasTexture_vyxmn"]
 atlas = ExtResource("9_go0ap")
 region = Rect2(213, 10, 51, 85)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k4jul"]
+atlas = ExtResource("4_8nkf1")
+region = Rect2(105, 24, 65, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7wrco"]
+atlas = ExtResource("4_8nkf1")
+region = Rect2(192, 25, 65, 160)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qam0i"]
 atlas = ExtResource("3_mgtrf")
@@ -59,12 +76,20 @@ region = Rect2(1358, 0, 336, 397)
 atlas = ExtResource("9_go0ap")
 region = Rect2(291, 13, 59, 81)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_v7mo4"]
+atlas = ExtResource("4_8nkf1")
+region = Rect2(105, 24, 65, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n56i7"]
+atlas = ExtResource("4_8nkf1")
+region = Rect2(192, 25, 65, 160)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_gnnht"]
 atlas = ExtResource("3_mgtrf")
 region = Rect2(199, 789, 304, 291)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6m6d0"]
-size = Vector2(250, 120)
+size = Vector2(280, 140)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_u2s2u"]
 atlas = ExtResource("3_mgtrf")
@@ -384,15 +409,17 @@ texture = SubResource("AtlasTexture_dklp6")
 [node name="Palanca0" type="TouchScreenButton" parent="ContenedorDispenser/Dispenser0" unique_id=958797187]
 unique_name_in_owner = true
 position = Vector2(245, 7)
-texture_normal = SubResource("AtlasTexture_v7mo4")
-texture_pressed = SubResource("AtlasTexture_n56i7")
+texture_normal = SubResource("AtlasTexture_rrdev")
+texture_pressed = SubResource("AtlasTexture_2h4gs")
 shape = SubResource("CapsuleShape2D_k1rfm")
 
 [node name="Control" type="Control" parent="ContenedorDispenser/Dispenser0/Palanca0" unique_id=22629917]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Dispenser1" type="TextureRect" parent="ContenedorDispenser" unique_id=1130039693]
 layout_mode = 2
@@ -406,15 +433,17 @@ texture = SubResource("AtlasTexture_yog28")
 [node name="Palanca1" type="TouchScreenButton" parent="ContenedorDispenser/Dispenser1" unique_id=242119049]
 unique_name_in_owner = true
 position = Vector2(195, 7)
-texture_normal = SubResource("AtlasTexture_v7mo4")
-texture_pressed = SubResource("AtlasTexture_n56i7")
+texture_normal = SubResource("AtlasTexture_o428i")
+texture_pressed = SubResource("AtlasTexture_voexc")
 shape = SubResource("CapsuleShape2D_k1rfm")
 
 [node name="Control" type="Control" parent="ContenedorDispenser/Dispenser1/Palanca1" unique_id=381100201]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Dispenser2" type="TextureRect" parent="ContenedorDispenser" unique_id=329660118]
 layout_mode = 2
@@ -428,15 +457,17 @@ texture = SubResource("AtlasTexture_vyxmn")
 [node name="Palanca2" type="TouchScreenButton" parent="ContenedorDispenser/Dispenser2" unique_id=1028382323]
 unique_name_in_owner = true
 position = Vector2(168, 7)
-texture_normal = SubResource("AtlasTexture_v7mo4")
-texture_pressed = SubResource("AtlasTexture_n56i7")
+texture_normal = SubResource("AtlasTexture_k4jul")
+texture_pressed = SubResource("AtlasTexture_7wrco")
 shape = SubResource("CapsuleShape2D_k1rfm")
 
 [node name="Control" type="Control" parent="ContenedorDispenser/Dispenser2/Palanca2" unique_id=188825431]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Dispenser3" type="TextureRect" parent="ContenedorDispenser" unique_id=1626094377]
 layout_mode = 2
@@ -456,9 +487,11 @@ shape = SubResource("CapsuleShape2D_k1rfm")
 
 [node name="Control" type="Control" parent="ContenedorDispenser/Dispenser3/Palanca3" unique_id=513103212]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="ContendorTopping" type="HBoxContainer" parent="." unique_id=1192197578]
 layout_mode = 1
@@ -601,7 +634,7 @@ position = Vector2(177, 612)
 texture = ExtResource("5_mgtrf")
 
 [node name="Lados" type="Sprite2D" parent="." unique_id=1754498949]
-position = Vector2(977.0001, 515)
+position = Vector2(979.00006, 515)
 scale = Vector2(1.138889, 1.1388888)
 texture = ExtResource("6_v7mo4")
 
@@ -609,3 +642,26 @@ texture = ExtResource("6_v7mo4")
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=771574720]
+layout_mode = 0
+offset_right = 275.0
+offset_bottom = 89.0
+
+[node name="vida1" type="TextureRect" parent="HBoxContainer" unique_id=933109485]
+layout_mode = 2
+texture = ExtResource("12_8nkf1")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="vida2" type="TextureRect" parent="HBoxContainer" unique_id=1263653750]
+layout_mode = 2
+texture = ExtResource("12_8nkf1")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="vida3" type="TextureRect" parent="HBoxContainer" unique_id=745870386]
+layout_mode = 2
+texture = ExtResource("12_8nkf1")
+expand_mode = 3
+stretch_mode = 5

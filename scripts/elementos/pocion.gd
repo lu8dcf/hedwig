@@ -59,6 +59,7 @@ func mover():
 	tween.tween_callback(func():
 		GlobalSignal.emit_signal("pocion_llego_a_destino", self)
 	)
+	
 
 func _on_llenado_body_entered(body: Node2D) -> void:
 	if body.collision_layer & 2:
@@ -120,6 +121,7 @@ func _actualizar_visuales():
 func requerir_llenado():
 	
 	GlobalSignal.devuelve_llenado.emit(llenado,ingredientes)
+	print(llenado,ingredientes)
 	queue_free()
 
 # deteccion de ingredientes

@@ -22,7 +22,6 @@ func actualizar_tipo():
 			atlas.region = Rect2(286, 121, 62, 62)  
 		3:
 			atlas.region = Rect2(14, 108, 58, 77)  
-
 		_:
 			pass
 

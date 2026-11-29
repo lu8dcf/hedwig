@@ -15,7 +15,8 @@ height = 56.0
 
 [node name="Ingrediente" type="RigidBody2D" unique_id=94289837]
 z_index = 5
-collision_mask = 8
+collision_layer = 129
+collision_mask = 136
 script = ExtResource("1_ukhfo")
 
 [node name="imagen" type="TextureRect" parent="." unique_id=278232645]

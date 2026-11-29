@@ -15,8 +15,10 @@
 [ext_resource type="PackedScene" uid="uid://dpvgthvrs7vy" path="res://scenes/buho/buho.tscn" id="13_4m1a1"]
 [ext_resource type="Texture2D" uid="uid://byx46nbsre5jq" path="res://assets/entorno/1.png" id="14_iioc1"]
 [ext_resource type="Script" uid="uid://bcbmn7ra76f3o" path="res://scenes/hud/texture_button.gd" id="15_567j1"]
+[ext_resource type="Texture2D" uid="uid://cw8c2x05xymug" path="res://assets/entorno/engranajes.png" id="16_567j1"]
 [ext_resource type="Texture2D" uid="uid://ylavmwtcuwym" path="res://assets/botellas/botellas_1.png" id="16_nsgyl"]
 [ext_resource type="FontFile" uid="uid://bny4vxvxu861x" path="res://assets/fuentes/Citadel of Blackrose.ttf" id="17_jjjd2"]
+[ext_resource type="Script" uid="uid://t5l54wvh2sa7" path="res://scenes/hud/engranaje.gd" id="19_8vblv"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_n56i7"]
 load_path = "res://.godot/imported/hud_estaticos.png-591596ea32dd3004177ebd9dc4e3bece.ctex"
@@ -743,4 +745,28 @@ layout_mode = 2
 text = "0"
 label_settings = SubResource("LabelSettings_k1rfm")
 
+[node name="pausa" type="TextureButton" parent="." unique_id=270530784]
+layout_mode = 0
+offset_left = -1.0000019
+offset_top = 933.0
+offset_right = 269.0
+offset_bottom = 1186.0
+rotation = -0.561787
+scale = Vector2(0.7510719, 0.7510719)
+texture_normal = ExtResource("16_567j1")
+
+[node name="pausa_2" type="TextureButton" parent="pausa" unique_id=1311599544]
+z_index = -1
+layout_mode = 0
+offset_left = 92.01402
+offset_top = -308.6447
+offset_right = 592.01404
+offset_bottom = 102.355286
+rotation = 1.1783063
+scale = Vector2(1.261395, 1.2787294)
+texture_normal = ExtResource("10_q6mn5")
+texture_hover = ExtResource("11_8nkf1")
+script = ExtResource("19_8vblv")
+
 [connection signal="pressed" from="botonEmpiezaPocion" to="." method="_on_boton_empieza_pocion_pressed"]
+[connection signal="pressed" from="pausa/pausa_2" to="pausa/pausa_2" method="_on_pressed"]

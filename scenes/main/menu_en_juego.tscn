@@ -43,6 +43,7 @@ atlas = ExtResource("3_ld55a")
 region = Rect2(365, 0, 399, 850)
 
 [node name="Control" type="Control" unique_id=1056413905]
+process_mode = 3
 z_index = 273
 layout_mode = 3
 anchors_preset = 15
@@ -80,6 +81,7 @@ anchor_right = 48.000004
 anchor_bottom = 27.075
 offset_left = 784.0
 offset_right = -737.0001
+toggle_mode = true
 texture_normal = SubResource("AtlasTexture_ni238")
 texture_pressed = SubResource("AtlasTexture_3j7p4")
 texture_hover = SubResource("AtlasTexture_4pds6")
@@ -94,3 +96,7 @@ offset_right = -1229.0001
 texture_normal = SubResource("AtlasTexture_dklp6")
 texture_pressed = SubResource("AtlasTexture_0minr")
 texture_hover = SubResource("AtlasTexture_fodb4")
+
+[connection signal="pressed" from="Control/TextureButton3" to="." method="_on_texture_button_3_pressed"]
+[connection signal="pressed" from="Control/TextureButton2" to="." method="_on_texture_button_2_pressed"]
+[connection signal="pressed" from="Control/TextureButton" to="." method="_on_texture_button_pressed"]

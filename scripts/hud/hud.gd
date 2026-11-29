@@ -51,7 +51,7 @@ func _ready() -> void:
 	# sistema e vida y puntaje
 	GlobalSignal.connect("tintesCorrectos",sumar_puntos)
 	GlobalSignal.connect("ingredientePerfectos",sumar_extra_puntos)
-	GlobalSignal.connect("tintesCorrectosIngredientesNo",restar_vida)
+	GlobalSignal.connect("tintesCorrectosIngredientesNo",sumar_puntos)
 	GlobalSignal.connect("mezclaIncorrecta",restar_vida)
 	
 	actualizar_vida_puntaje()

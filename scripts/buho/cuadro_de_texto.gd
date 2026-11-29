@@ -26,6 +26,7 @@ var _tiempo := 0.0
 
 
 func _ready() -> void:
+	#GlobalSignal.connect("recetaCompleta", ocultarTodo)
 	for nodo in _runas + _ingredientes: #para movimiento vertical
 		_pos_y_base[nodo] = nodo.position.y
 
@@ -33,7 +34,11 @@ func _process(delta: float) -> void:
 	_tiempo += delta
 	_animar_grupo(_runas, 0)
 	_animar_grupo(_ingredientes, 4)
-
+	
+func ocultarTodo():
+	self.visible=false
+	
+	
 func _animar_grupo(nodos: Array[Sprite2D], offset_indice: int) -> void:
 	for i in range(nodos.size()): #recorro toda la lista de runas/ingredientes
 		var nodo := nodos[i]
@@ -55,7 +60,9 @@ func _aplicar_mascara(nodos: Array[Sprite2D], mask: Vector4i) -> void:
 func mostrar_globo(runas_mask: Vector4i, ingredientes_mask: Vector4i) -> void:
 	#oculta mientras hace el tween
 	actualizar_iconos(Vector4i.ZERO, Vector4i.ZERO)
-
+	
+	await get_tree().create_timer(0.5).timeout
+	
 	visible = true
 	scale = Vector2(0.05, 0.05)
 
@@ -69,3 +76,19 @@ func mostrar_globo(runas_mask: Vector4i, ingredientes_mask: Vector4i) -> void:
 	await tween.finished
 	if visible:
 		actualizar_iconos(runas_mask, ingredientes_mask)
+		
+func _animar_resultado(color: Color) -> void:
+	var tween := create_tween()
+	tween.tween_property(self, "self_modulate", color, 0.15)
+	tween.tween_property(self, "self_modulate", Color.WHITE, 0.15)
+	await tween.finished
+	ocultarTodo()
+
+func globo_correcto() -> void:
+	await _animar_resultado(Color.GREEN)
+
+func globo_incorrecto() -> void:
+	await _animar_resultado(Color.RED)
+
+func globo_casi() -> void:
+	await _animar_resultado(Color.YELLOW)

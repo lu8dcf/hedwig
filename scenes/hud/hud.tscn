@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://cekq5xn1tp0y1" path="res://assets/entorno/cinta completa.png" id="4_v7mo4"]
 [ext_resource type="Texture2D" uid="uid://eoeo16s7u8y5" path="res://assets/entorno/salida.png" id="5_mgtrf"]
 [ext_resource type="Texture2D" uid="uid://b4ao6fq7x157g" path="res://assets/entorno/lados.png" id="6_v7mo4"]
+[ext_resource type="PackedScene" uid="uid://dpvgthvrs7vy" path="res://scenes/buho/buho.tscn" id="8_mq0y1"]
+[ext_resource type="PackedScene" uid="uid://o6fcwmtpx7kc" path="res://scenes/recetario/recetario.tscn" id="9_go0ap"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_n56i7"]
 load_path = "res://.godot/imported/hud_estaticos.png-591596ea32dd3004177ebd9dc4e3bece.ctex"
@@ -499,3 +501,9 @@ texture = ExtResource("5_mgtrf")
 position = Vector2(977.0001, 515)
 scale = Vector2(1.138889, 1.1388888)
 texture = ExtResource("6_v7mo4")
+
+[node name="buho" parent="." unique_id=1139932608 instance=ExtResource("8_mq0y1")]
+position = Vector2(1801, 603)
+
+[node name="Recetario" parent="." unique_id=1438467247 instance=ExtResource("9_go0ap")]
+position = Vector2(1884, 556)

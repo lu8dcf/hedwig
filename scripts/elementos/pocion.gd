@@ -22,7 +22,7 @@ var altura_violeta = 0.0
 
 func _ready():
 	freeze = true
-	GlobalSignal.connect("requerir_llenado", requerir_llenado)
+	#GlobalSignal.connect("requerir_llenado", requerir_llenado)
 	
 	# Inicializar los sprites ocultos o vacíos
 	_inicializar_sprite(sprite_rojo)
@@ -31,7 +31,16 @@ func _ready():
 	_inicializar_sprite(sprite_violeta)
 	
 	mover()
-
+func obtener_contenido() -> Vector4i:
+	var vector_normalizado = Vector4i(
+		1 if llenado.x > 0 else 0,
+		1 if llenado.y > 0 else 0,
+		1 if llenado.z > 0 else 0,
+		1 if llenado.w > 0 else 0
+	)
+	return vector_normalizado
+	
+	
 func _inicializar_sprite(sprite: Sprite2D):
 	# Hacemos que el sprite se dibuje desde su base (offset inferior)
 	# Nota: Asegúrate de configurar el Offset en el inspector o aquí:
@@ -45,6 +54,9 @@ func mover():
 	tween.set_trans(Tween.TRANS_SINE)
 	tween.set_ease(Tween.EASE_OUT)
 	tween.tween_property(self, "global_position:x", GlobalJuego.pocion_final.x, duracion)
+	tween.tween_callback(func():
+		GlobalSignal.emit_signal("pocion_llego_a_destino", self)
+	)
 
 func _on_llenado_body_entered(body: Node2D) -> void:
 	if body.collision_layer & 2:

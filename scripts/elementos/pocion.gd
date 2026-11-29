@@ -41,7 +41,8 @@ func obtener_contenido() -> Vector4i:
 		1 if llenado.w > 0 else 0
 	)
 	return vector_normalizado
-	
+func obtener_ingredientes() -> Vector4i:
+	return ingredientes
 	
 func _inicializar_sprite(sprite: Sprite2D):
 	# Hacemos que el sprite se dibuje desde su base (offset inferior)

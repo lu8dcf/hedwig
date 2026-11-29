@@ -14,16 +14,29 @@ func _on_receta_creada(receta: Dictionary) -> void:
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	if (area.is_in_group("pocion")):
-		#pido contenido a la pocion directamnete
-		var llenado_recibido: Vector4i = area.get_parent().obtener_contenido()
-		print("El jarro tiene estos valores: ", llenado_recibido)
+		# obtener valores de la pocion
+		var tintes_recibidos: Vector4i = area.get_parent().obtener_contenido()
+		var ingrediente_recibidos: Vector4i = area.get_parent().obtener_ingredientes() # Devuelve un int
 		
-		#comparo
-		if llenado_recibido == receta_a_cumplir["tintes"]:
-			print("pocion correcta!")
-		else:
-			print("Incorrecto! No coincide con la receta.")
+		#print("Tintes leídos del jarro: ", tintes_recibidos)
+		#print("Ingrediente leído del jarro: ", ingrediente_recibidos)
+		
+		# Compraro tintes
+		if tintes_recibidos == receta_a_cumplir["tintes"]:
+			#print("¡Poción correcta!")	
+			GlobalSignal.emit_signal("tintesCorrectos")
+			#obtengo ingredientes
+			var ingrediente_esperado: int = receta_a_cumplir.get("ingrediente", 0)
 			
-		#destruyo la pocion para terminar el ciclo
-		area.queue_free()
-	pass # Replace with function body.
+			#comparo los ingredientes
+			if ingrediente_recibidos.x == ingrediente_esperado:
+				#print("Y con ingrediente bonus perfecto!")
+				GlobalSignal.emit_signal("ingredientePerfectos")
+			else:
+				GlobalSignal.emit_signal("tintesCorrectosIngredientesNo")
+				#print("La pocion es correcta, pero le erraste al ingrediente extra.")
+		else:
+			#print("¡ncorrecto! Los tintes no coinciden con la receta.")
+			GlobalSignal.emit_signal("mezclaIncorrecta")
+		#destruir la pocion para terminar el ciclo
+		area.get_parent().queue_free()

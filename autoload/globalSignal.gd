@@ -25,6 +25,19 @@ signal recetaCompleta
 signal recetaCreada(receta: Dictionary) #que contiene la receta, receta[tintes][ingredientes]
 
 
+
 # PUNTEROS
 @warning_ignore("unused_signal")
 signal agarraTopping(tipo:int,en_mano:bool) # el tipo es del 0 al 3 si es true lo tiene en la mano, si es falso es que lo dejó
+
+
+#respuesta de comprar pocion con la receta
+@warning_ignore("unused_signal")
+signal tintesCorrectos() #los tintes estan bien
+@warning_ignore("unused_signal")
+signal ingredientePerfectos() #extra
+@warning_ignore("unused_signal")
+signal tintesCorrectosIngredientesNo() 
+@warning_ignore("unused_signal")
+signal mezclaIncorrecta()
+#no hay señal para cuando pones solamente los ingredientes bien.

@@ -12,6 +12,8 @@
 [ext_resource type="Texture2D" uid="uid://dibcwnp3jlqbf" path="res://assets/entorno/hover_no.png" id="10_q6mn5"]
 [ext_resource type="Texture2D" uid="uid://h5xcgxij2jwe" path="res://assets/entorno/hover.png" id="11_8nkf1"]
 [ext_resource type="Texture2D" uid="uid://dsskfvmq6tu8k" path="res://assets/menu/pluma.png" id="12_8nkf1"]
+[ext_resource type="PackedScene" uid="uid://o6fcwmtpx7kc" path="res://scenes/recetario/recetario.tscn" id="12_558d4"]
+[ext_resource type="PackedScene" uid="uid://dpvgthvrs7vy" path="res://scenes/buho/buho.tscn" id="13_4m1a1"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_n56i7"]
 load_path = "res://.godot/imported/hud_estaticos.png-591596ea32dd3004177ebd9dc4e3bece.ctex"
@@ -637,6 +639,11 @@ texture = ExtResource("5_mgtrf")
 position = Vector2(979.00006, 515)
 scale = Vector2(1.138889, 1.1388888)
 texture = ExtResource("6_v7mo4")
+
+[node name="Recetario" parent="." unique_id=1438467247 instance=ExtResource("12_558d4")]
+
+[node name="buho" parent="." unique_id=70963102 instance=ExtResource("13_4m1a1")]
+position = Vector2(1825, 631)
 
 [node name="Control" type="Control" parent="." unique_id=648457995]
 anchors_preset = 0

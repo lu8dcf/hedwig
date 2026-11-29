@@ -46,7 +46,7 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 
 func comenzarDeNuevo() -> void:
 	await get_tree().create_timer(2.0).timeout
-	
+	GlobalSonido.sonidoBuho(global_position)
 	usar_buo_3 = not usar_buo_3
 	buo_3.visible = usar_buo_3
 	buo_2.visible = not usar_buo_3

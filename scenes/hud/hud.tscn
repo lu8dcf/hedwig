@@ -11,9 +11,10 @@
 [ext_resource type="Texture2D" uid="uid://mapmr5yrglo6" path="res://assets/entorno/Pedido_lechuza.png" id="9_go0ap"]
 [ext_resource type="Texture2D" uid="uid://dibcwnp3jlqbf" path="res://assets/entorno/hover_no.png" id="10_q6mn5"]
 [ext_resource type="Texture2D" uid="uid://h5xcgxij2jwe" path="res://assets/entorno/hover.png" id="11_8nkf1"]
-[ext_resource type="Texture2D" uid="uid://dsskfvmq6tu8k" path="res://assets/menu/pluma.png" id="12_8nkf1"]
 [ext_resource type="PackedScene" uid="uid://o6fcwmtpx7kc" path="res://scenes/recetario/recetario.tscn" id="12_558d4"]
 [ext_resource type="PackedScene" uid="uid://dpvgthvrs7vy" path="res://scenes/buho/buho.tscn" id="13_4m1a1"]
+[ext_resource type="Texture2D" uid="uid://byx46nbsre5jq" path="res://assets/entorno/1.png" id="14_iioc1"]
+[ext_resource type="Script" uid="uid://bcbmn7ra76f3o" path="res://scenes/hud/texture_button.gd" id="15_567j1"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_n56i7"]
 load_path = "res://.godot/imported/hud_estaticos.png-591596ea32dd3004177ebd9dc4e3bece.ctex"
@@ -369,6 +370,26 @@ _data = {
 &"ruedas": SubResource("Animation_vyxmn")
 }
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_fodb4"]
+atlas = ExtResource("14_iioc1")
+region = Rect2(27, 759, 163, 149)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kokcj"]
+atlas = ExtResource("14_iioc1")
+region = Rect2(405, 473, 45, 66)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_slrwt"]
+atlas = ExtResource("14_iioc1")
+region = Rect2(52, 34, 93, 86)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gtwpy"]
+atlas = ExtResource("14_iioc1")
+region = Rect2(182, 34, 93, 86)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a2c13"]
+atlas = ExtResource("14_iioc1")
+region = Rect2(311, 34, 93, 86)
+
 [node name="Hud" type="Control" unique_id=1498682537]
 layout_mode = 3
 anchors_preset = 15
@@ -650,25 +671,41 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
+[node name="play" type="TextureButton" parent="." unique_id=1210510820]
+z_index = 23
+layout_mode = 0
+offset_left = 244.0
+offset_top = 534.0
+offset_right = 407.0
+offset_bottom = 683.0
+toggle_mode = true
+texture_normal = SubResource("AtlasTexture_fodb4")
+texture_pressed = SubResource("AtlasTexture_kokcj")
+script = ExtResource("15_567j1")
+
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=771574720]
 layout_mode = 0
-offset_right = 275.0
-offset_bottom = 89.0
+offset_left = 13.0
+offset_top = 20.0
+offset_right = 312.0
+offset_bottom = 109.0
 
 [node name="vida1" type="TextureRect" parent="HBoxContainer" unique_id=933109485]
 layout_mode = 2
-texture = ExtResource("12_8nkf1")
+texture = SubResource("AtlasTexture_slrwt")
 expand_mode = 3
 stretch_mode = 5
 
 [node name="vida2" type="TextureRect" parent="HBoxContainer" unique_id=1263653750]
 layout_mode = 2
-texture = ExtResource("12_8nkf1")
+texture = SubResource("AtlasTexture_gtwpy")
 expand_mode = 3
 stretch_mode = 5
 
 [node name="vida3" type="TextureRect" parent="HBoxContainer" unique_id=745870386]
 layout_mode = 2
-texture = ExtResource("12_8nkf1")
+texture = SubResource("AtlasTexture_a2c13")
 expand_mode = 3
 stretch_mode = 5
+
+[connection signal="pressed" from="play" to="play" method="_on_pressed"]

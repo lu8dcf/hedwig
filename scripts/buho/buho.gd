@@ -23,11 +23,16 @@ func _on_receta_creada(receta: Dictionary) -> void:
 	#globo.actualizar_iconos(receta_a_cumplir["tintes"], receta_a_cumplir["ingrediente"])
 
 func revelarReceta() -> void:
+	if not GlobalJuego.jugando or not is_inside_tree():
+		return
+	await get_tree().create_timer(0.5).timeout
+	if not GlobalJuego.jugando or not is_inside_tree():
+		return
 	globo.mostrar_globo(receta_a_cumplir["tintes"], receta_a_cumplir["ingrediente"])
 	#animacion.play("entrada")
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
-	if area.is_in_group("pocion"):
+	if area.is_in_group("pocion") and GlobalJuego.jugando:
 		var tintes_recibidos: Vector4i = area.get_parent().obtener_contenido()
 		var ingrediente_recibidos: Vector4i = area.get_parent().obtener_ingredientes()
 
@@ -47,11 +52,14 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		GlobalSignal.emit_signal("recetaCompleta")
 		animacion.play("salida")
 		
-		comenzarDeNuevo()
+		if(GlobalJuego.jugando):
+			comenzarDeNuevo()
 		area.get_parent().queue_free()
 
 func comenzarDeNuevo() -> void:
-	await get_tree().create_timer(2.0).timeout
+	if not GlobalJuego.jugando or not is_inside_tree():
+		return
+	await get_tree().create_timer(1.0).timeout
 	GlobalSonido.sonidoBuho(global_position)
 	usar_buo_3 = not usar_buo_3
 	buo_3.visible = usar_buo_3

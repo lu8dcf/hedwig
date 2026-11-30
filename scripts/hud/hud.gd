@@ -123,34 +123,50 @@ func crear_pocion()->void:
 
 # BOTON PARA EMPEZAR EL CAMINO DE LA POCION
 func _on_boton_empieza_pocion_pressed() -> void:
+	GlobalJuego.jugando = true
 	GlobalSignal.emit_signal("empezarPocion")
 	boton_empieza_pocion.visible = false
+	
 	
 
 # SISTEMA DE PUNTOS DE VIDA
 func restar_vida() ->void:
 	GlobalJuego.vidas -=1
 	if GlobalJuego.vidas <=0:
-		await get_tree().create_timer(1).timeout
-		get_tree().change_scene_to_file("res://scenes/main/pantalla_ganar.tscn")
+		GlobalJuego.jugando = false
+		await get_tree().process_frame
+		await get_tree().process_frame
+		GlobalJuego.submit_puntaje(GlobalJuego.puntaje)
+		get_tree().change_scene_to_file("res://scenes/main/pantallaPerder.tscn")
+		return
 	actualizar_vida_puntaje()
 	GlobalJuego.aumentar_disminuir_dificultad(GlobalJuego.menos_dificultad)
+func perder_partida() -> void:
+	if not GlobalJuego.jugando:
+		return
 
+	GlobalJuego.jugando = false
+	GlobalJuego.finalizar_partida()
+
+	# Detiene todo lo que pertenece a esta escena
+	get_tree().current_scene.process_mode = Node.PROCESS_MODE_DISABLED
+	get_tree().change_scene_to_file("res://scenes/main/pantalla_perder.tscn")
 
 # SISTEMA DE PUNTAJE
 func sumar_puntos()-> void:
 	GlobalJuego.puntaje +=1
-	if GlobalJuego.puntaje >=5:
+	if GlobalJuego.puntaje >=5 and GlobalJuego.oleadasInfinitas == false:
+		GlobalJuego.jugando = false
 		await get_tree().create_timer(1).timeout
-		get_tree().change_scene_to_file("res://scenes/main/pantalla_perder.tscn")
+		get_tree().change_scene_to_file("res://scenes/main/pantallaGanar.tscn")
 	actualizar_vida_puntaje()
 	GlobalJuego.aumentar_disminuir_dificultad(GlobalJuego.mas_dificultad)
 	
 func sumar_extra_puntos()-> void:
 	GlobalJuego.puntaje +=2
-	if GlobalJuego.puntaje >=5:
+	if GlobalJuego.puntaje >=5  and GlobalJuego.oleadasInfinitas == false:
 		await get_tree().create_timer(1).timeout
-		get_tree().change_scene_to_file("res://scenes/main/pantalla_perder.tscn")
+		get_tree().change_scene_to_file("res://scenes/main/pantallaGanar.tscn")
 	actualizar_vida_puntaje()
 	GlobalJuego.aumentar_disminuir_dificultad(GlobalJuego.mas_dificultad)
 

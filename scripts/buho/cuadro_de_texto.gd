@@ -61,24 +61,24 @@ func _aplicar_mascara(nodos: Array[Sprite2D], mask: Vector4i) -> void:
 		nodos[i].visible = (valores[i] == 1)
 		
 func mostrar_globo(runas_mask: Vector4i, ingredientes_mask: Vector4i) -> void:
-	#oculta mientras hace el tween
-	actualizar_iconos(Vector4i.ZERO, Vector4i.ZERO)
-	
-	await get_tree().create_timer(0.5).timeout
-	
-	visible = true
-	scale = Vector2(0.05, 0.05)
+	if(GlobalJuego.jugando):
+		#oculta mientras hace el tween
+		actualizar_iconos(Vector4i.ZERO, Vector4i.ZERO)
+		
+		
+		visible = true
+		scale = Vector2(0.05, 0.05)
 
-	# animacion de apraricion de globo
-	var tween := create_tween()
-	tween.tween_property(self, "scale", Vector2.ONE, 0.25)\
-		.set_trans(Tween.TRANS_BACK)\
-		.set_ease(Tween.EASE_OUT)
+		# animacion de apraricion de globo
+		var tween := create_tween()
+		tween.tween_property(self, "scale", Vector2.ONE, 0.25)\
+			.set_trans(Tween.TRANS_BACK)\
+			.set_ease(Tween.EASE_OUT)
 
-	# cuando termina, muestra los sigilos/runas
-	await tween.finished
-	if visible:
-		actualizar_iconos(runas_mask, ingredientes_mask)
+		# cuando termina, muestra los sigilos/runas
+		await tween.finished
+		if visible:
+			actualizar_iconos(runas_mask, ingredientes_mask)
 		
 func _animar_resultado(color: Color) -> void:
 	var tween := create_tween()

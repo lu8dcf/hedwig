@@ -4,6 +4,8 @@ extends Node
 
 var musica_actual: AudioStreamPlayer = null
 
+var _fade_tween: Tween = null
+
 # Lista con los temas musicales (rotan de forma aleatoria con fade out)
 var playlist_musica = [
 	"res://assets/sonidos/musica_1.mp3",
@@ -141,3 +143,14 @@ func sonidoPressed(posicion: Vector2 = Vector2.ZERO, reduccion_db: float = 0.0):
 	player.play()
 	await player.finished
 	player.queue_free()
+
+func detener_musica_con_fade() -> void:
+	if _fade_tween != null and _fade_tween.is_valid():
+		_fade_tween.kill()
+
+	for hijo in get_children():
+		if hijo is AudioStreamPlayer and hijo.bus == "Music":
+			hijo.stop()
+			hijo.queue_free()
+
+	musica_actual = null

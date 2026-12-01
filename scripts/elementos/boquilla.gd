@@ -12,18 +12,17 @@ func _ready():
 	
 
 func _on_timer_timeout():
+	var origen = salida.global_position
+
 	for i in range(5):
-		var m = molecula.instantiate()
-
-		m.global_position = salida.global_position
-
-		# Pequeña dispersión
-		m.global_position.x += randf_range(-5, 5)
-		m.tipo=tipo
+		var m := molecula.instantiate()
+		m.tipo = tipo
 		add_child(m)
+		m.global_position = origen + Vector2(randf_range(-5, 5), 0)
+		
 
-
-func activar (tipo_sel,estado):
+		
+func activar(tipo_sel,estado):
 	if tipo_sel!=tipo:
 		return
 	if estado:

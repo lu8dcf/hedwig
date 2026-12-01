@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cirmyn2j4cdvw" path="res://assets/entorno/hud_estaticos.png" id="3_mgtrf"]
 [ext_resource type="Texture2D" uid="uid://cqtlcelqkopnr" path="res://assets/entorno/palanca.png" id="4_8nkf1"]
 [ext_resource type="Texture2D" uid="uid://cekq5xn1tp0y1" path="res://assets/entorno/cinta completa.png" id="4_v7mo4"]
+[ext_resource type="PackedScene" uid="uid://12dnulv0u7f6" path="res://scenes/elementos/boquilla.tscn" id="5_ccb21"]
 [ext_resource type="Texture2D" uid="uid://eoeo16s7u8y5" path="res://assets/entorno/salida.png" id="5_mgtrf"]
 [ext_resource type="Texture2D" uid="uid://b4ao6fq7x157g" path="res://assets/entorno/lados.png" id="6_v7mo4"]
 [ext_resource type="Texture2D" uid="uid://c8udcnb3s01q4" path="res://assets/entorno/decoraciones.png" id="8_mq0y1"]
@@ -417,8 +418,11 @@ stretch_mode = 5
 
 [node name="ContenedorDispenser" type="HBoxContainer" parent="." unique_id=1526091380]
 layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -761.5
+offset_right = 761.5
 offset_bottom = 397.0
 grow_horizontal = 2
 theme_override_constants/separation = 70
@@ -448,6 +452,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="Boquilla" parent="ContenedorDispenser/Dispenser0" unique_id=1047358101 instance=ExtResource("5_ccb21")]
+position = Vector2(224, 398)
+
 [node name="Dispenser1" type="TextureRect" parent="ContenedorDispenser" unique_id=1130039693]
 layout_mode = 2
 texture = SubResource("AtlasTexture_afcwt")
@@ -471,6 +478,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Boquilla" parent="ContenedorDispenser/Dispenser1" unique_id=1804987463 instance=ExtResource("5_ccb21")]
+position = Vector2(137, 401)
 
 [node name="Dispenser2" type="TextureRect" parent="ContenedorDispenser" unique_id=329660118]
 layout_mode = 2
@@ -496,6 +506,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="Boquilla" parent="ContenedorDispenser/Dispenser2" unique_id=537490204 instance=ExtResource("5_ccb21")]
+position = Vector2(136, 401)
+
 [node name="Dispenser3" type="TextureRect" parent="ContenedorDispenser" unique_id=1626094377]
 layout_mode = 2
 texture = SubResource("AtlasTexture_qam0i")
@@ -519,6 +532,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Boquilla" parent="ContenedorDispenser/Dispenser3" unique_id=34932449 instance=ExtResource("5_ccb21")]
+position = Vector2(159, 401)
 
 [node name="ContendorTopping" type="HBoxContainer" parent="." unique_id=1192197578]
 layout_mode = 1

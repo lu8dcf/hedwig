@@ -8,6 +8,7 @@ var molecula = preload("res://scenes/elementos/liquido.tscn")
 var activo = false
 
 func _ready():
+	add_to_group("boquilla")
 	GlobalSignal.connect("dispenser",activar)
 	
 

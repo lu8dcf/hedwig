@@ -21,7 +21,7 @@ const INGREDIENTE = preload("uid://dq6w7djbu20mg")
 @onready var vida_3: TextureRect = %vida3
 @onready var puntaje: Label = %Puntaje
 
-
+@onready var contenedor_dispenser = $ContenedorDispenser
 var dispenser_scene = preload("res://scenes/elementos/boquilla.tscn")
 var pocion_scene = preload("res://scenes/elementos/pocion.tscn")
 
@@ -59,12 +59,38 @@ func _ready() -> void:
 	
 	#GlobalSignal.emit_signal("iniciar_pocion")
 	crear_pocion()
-	for i in range(4):
-		var boquilla = dispenser_scene.instantiate()
-		boquilla.position = GlobalJuego.pos_dispenser[i]
-		boquilla.tipo=i
-		add_child(boquilla)
+	registrar_boquillas_desde_barriles()
+	
+func registrar_boquillas_desde_barriles() -> void:
+	await get_tree().process_frame
 
+	if not contenedor_dispenser:
+		return
+
+	var posiciones: Array[Vector2] = []
+	var barriles := contenedor_dispenser.get_children()
+
+	for i in range(barriles.size()):
+		var boquilla := _buscar_boquilla(barriles[i])
+		if boquilla == null:
+			continue
+
+		if "tipo" in boquilla:
+			boquilla.tipo = i
+		if boquilla is Node2D:
+			posiciones.append(boquilla.global_position)
+
+	GlobalJuego.pos_dispenser = posiciones
+
+func _buscar_boquilla(nodo: Node) -> Node:
+	if nodo.is_in_group("boquilla"):
+		return nodo
+	for hijo in nodo.get_children():
+		var encontrada := _buscar_boquilla(hijo)
+		if encontrada:
+			return encontrada
+	return null
+	
 func areas_palancas()->void:
 	$ContenedorDispenser/Dispenser0/Palanca0/Control.mouse_entered.connect(_on_palanca_hover.bind(0, true))
 	$ContenedorDispenser/Dispenser1/Palanca1/Control.mouse_entered.connect(_on_palanca_hover.bind(1, true))

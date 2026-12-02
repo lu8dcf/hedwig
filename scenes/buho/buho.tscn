@@ -263,14 +263,16 @@ script = ExtResource("1_h7vgp")
 
 [node name="Buo2" type="Sprite2D" parent="." unique_id=337702507]
 position = Vector2(150, 0)
+rotation = -0.20943952
 texture = ExtResource("2_5gstt")
 
 [node name="Buo3" type="Sprite2D" parent="." unique_id=1978513823]
 position = Vector2(200, 0)
+rotation = -0.23561946
 texture = SubResource("AtlasTexture_fodb4")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=2075270730]
-position = Vector2(69.04, 0)
+position = Vector2(110, 0)
 scale = Vector2(1.075, 1.075)
 collision_layer = 33
 collision_mask = 13

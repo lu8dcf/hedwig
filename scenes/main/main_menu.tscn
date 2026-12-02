@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://dsk3smyehhp06" path="res://scenes/hud/cursor.tscn" id="10_cnht7"]
 [ext_resource type="Texture2D" uid="uid://cqtlcelqkopnr" path="res://assets/entorno/palanca.png" id="10_s2sug"]
 [ext_resource type="Script" uid="uid://copka5xeesc8x" path="res://scenes/main/palanca_oleadas.gd" id="11_ygj4d"]
+[ext_resource type="LabelSettings" uid="uid://caqjosiyhbmda" path="res://assets/fuentes/label.tres" id="12_001j1"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_dklp6"]
 line_spacing = 11.66
@@ -73,14 +74,21 @@ region = Rect2(19, 24, 64, 160)
 
 [node name="main_menu" type="Control" unique_id=1672379731]
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_w6ykx")
-metadata/_edit_use_anchors_ = true
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1481576331]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("2_hiibk")
 
 [node name="Label" type="Label" parent="TextureRect" unique_id=1372234858]
@@ -147,5 +155,22 @@ texture_normal = SubResource("AtlasTexture_8w0r3")
 texture_pressed = SubResource("AtlasTexture_4e15o")
 texture_hover = SubResource("AtlasTexture_w7mgy")
 script = ExtResource("11_ygj4d")
+
+[node name="TextoInfo" type="Label" parent="TextureRect/OleadasFinitas" unique_id=1080661197]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -27.50001
+offset_top = 50.990005
+offset_right = 27.499992
+offset_bottom = 141.99017
+grow_horizontal = 2
+grow_vertical = 0
+rotation = -1.5707964
+text = "8"
+label_settings = ExtResource("12_001j1")
 
 [node name="Cursor" parent="." unique_id=1383709169 instance=ExtResource("10_cnht7")]

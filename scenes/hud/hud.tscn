@@ -413,8 +413,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_0bx4p")
-expand_mode = 1
-stretch_mode = 5
 
 [node name="ContenedorDispenser" type="HBoxContainer" parent="." unique_id=1526091380]
 layout_mode = 1
@@ -648,10 +646,10 @@ texture = SubResource("AtlasTexture_k2oy4")
 
 [node name="RuedaDer" type="TextureRect" parent="." unique_id=1218822972]
 layout_mode = 0
-offset_left = 1750.0
-offset_top = 834.0
-offset_right = 1902.0
-offset_bottom = 987.0
+offset_left = 1762.0
+offset_top = 833.0
+offset_right = 1914.0
+offset_bottom = 986.0
 pivot_offset = Vector2(80, 80)
 texture = SubResource("AtlasTexture_rcbvd")
 
@@ -677,14 +675,14 @@ position = Vector2(177, 612)
 texture = ExtResource("5_mgtrf")
 
 [node name="Lados" type="Sprite2D" parent="." unique_id=1754498949]
-position = Vector2(979.00006, 515)
-scale = Vector2(1.138889, 1.1388888)
+position = Vector2(969, 523)
+scale = Vector2(1.014, 1.014)
 texture = ExtResource("6_v7mo4")
 
-[node name="Recetario" parent="." unique_id=1438467247 instance=ExtResource("12_558d4")]
-
 [node name="buho" parent="." unique_id=70963102 instance=ExtResource("13_4m1a1")]
-position = Vector2(1825, 631)
+position = Vector2(1847, 667)
+
+[node name="Recetario" parent="." unique_id=1438467247 instance=ExtResource("12_558d4")]
 
 [node name="Control" type="Control" parent="." unique_id=648457995]
 anchors_preset = 0
@@ -712,9 +710,9 @@ metadata/_edit_use_anchors_ = true
 
 [node name="ContenedorCorazones" type="HBoxContainer" parent="." unique_id=771574720]
 layout_mode = 0
-offset_left = 13.0
+offset_left = 15.89
 offset_top = 20.0
-offset_right = 312.0
+offset_right = 314.89
 offset_bottom = 109.0
 
 [node name="vida1" type="TextureRect" parent="ContenedorCorazones" unique_id=933109485]
@@ -740,10 +738,10 @@ stretch_mode = 5
 
 [node name="ContenedorPuntaje" type="HBoxContainer" parent="." unique_id=8574838]
 layout_mode = 0
-offset_left = 2.0
+offset_left = 19.605
 offset_top = 125.0
-offset_right = 159.0
-offset_bottom = 210.0
+offset_right = 176.605
+offset_bottom = 216.00003
 alignment = 1
 
 [node name="imagenPocion" type="TextureRect" parent="ContenedorPuntaje" unique_id=1871075290]
@@ -779,6 +777,18 @@ scale = Vector2(1.261395, 1.2787294)
 texture_normal = ExtResource("10_q6mn5")
 texture_hover = ExtResource("11_8nkf1")
 script = ExtResource("19_8vblv")
+
+[node name="ColorRect" type="ReferenceRect" parent="." unique_id=331693975]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+border_color = Color(0, 0, 0, 0.92941177)
+border_width = 40.0
+editor_only = false
 
 [connection signal="pressed" from="botonEmpiezaPocion" to="." method="_on_boton_empieza_pocion_pressed"]
 [connection signal="pressed" from="pausa/pausa_2" to="pausa/pausa_2" method="_on_pressed"]

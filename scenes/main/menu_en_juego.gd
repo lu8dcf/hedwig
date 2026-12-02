@@ -1,11 +1,13 @@
 extends Control
 
-const MAIN_MENU = "res://scenes/main/main_menu.tscn"
-
 
 func _on_texture_button_3_pressed() -> void:
-	get_tree().change_scene_to_file(MAIN_MENU)
-	hide()
+	get_tree().paused = false
+	GlobalJuego.resetear_variables()
+	GlobalSonido.detener_musica_con_fade()
+	get_tree().change_scene_to_file("res://scenes/main/main_menu.tscn")
+	queue_free()
+
 
 
 func _on_texture_button_2_pressed() -> void:

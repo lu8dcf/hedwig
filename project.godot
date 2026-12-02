@@ -10,10 +10,13 @@ config_version=5
 
 [application]
 
-config/name="hedwig"
+config/name="La Botica de Voldi"
+config/version="1.0"
 run/main_scene="uid://cq340mhtes3l6"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+boot_splash/bg_color=Color(0, 0, 0, 1)
+boot_splash/image="uid://ccpwqat3onf0y"
+config/icon="uid://oa3fjn257a7d"
 
 [autoload]
 
@@ -24,7 +27,7 @@ GlobalSonido="*uid://bsm0ab2o16774"
 
 [display]
 
-window/size/viewport_width=1920
+window/size/viewport_width=1980
 window/size/viewport_height=1080
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
